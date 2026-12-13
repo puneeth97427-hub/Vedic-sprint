@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Vedic Sprint</title>
+<meta name="claude:search" content="A quick-maths trainer that teaches 19 Vedic mathematics tricks for multiplication, squares, cubes and roots, with step-by-step worked solutions and five timed levels per trick. It also drills tables, squares, cubes, roots, indices, reciprocals and percentage facts, and runs speed challenges and custom tests. Marigold-and-ink mobile app with a big number keypad, like a mental maths or speed arithmetic game.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vedic Sprint">
+<meta name="theme-color" content="#f6a21e">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preload" href="baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Baloo 2';font-style:normal;font-display:swap;font-weight:400 800;src:url(baloo2.woff2) format('woff2-variations'),url(baloo2.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--bg:#fff;--ink:#1b1712;--mute:#6b6152;--sun:#f6a21e;--sun2:#ffd27a;--onsun:#24170a;--soft:#fff4de;--line:#eadcc4;--key:#f3ece1;--card:#fff;--red:#d23a22;--ok:#16834a;--sh:0 1px 0 rgba(60,40,10,.06),0 6px 18px rgba(60,40,10,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15120e;--ink:#f4eee5;--mute:#b2a694;--soft:#2a2116;--line:#3a3024;--key:#27201a;--card:#1e1a15;--red:#ff6d52;--ok:#43cf85;--sh:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15120e;--ink:#f4eee5;--mute:#b2a694;--soft:#2a2116;--line:#3a3024;--key:#27201a;--card:#1e1a15;--red:#ff6d52;--ok:#43cf85;--sh:none}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Baloo 2",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#view{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));background:var(--bg);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ib:active{background:var(--key)}
+.ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:14px;background:var(--sun);color:var(--onsun);font-weight:700;font-size:17px}
+.btn:active{filter:brightness(.94);transform:translateY(1px)}
+.btn.ghost{background:var(--key);color:var(--ink)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45}
+.h2{font-size:22px;font-weight:800;margin:26px 0 10px}
+.lead{color:var(--mute);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:44px;padding:6px 14px;border-radius:12px;background:var(--key);font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sun);color:var(--onsun)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line);min-height:56px}
+.row:active{background:var(--soft)}
+.row .t{flex:1}
+.row .t b{display:block;font-weight:700;line-height:1.25}
+.row .t small{color:var(--mute);font-size:14px}
+.badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-weight:800;flex:none}
+.stars{color:var(--sun);letter-spacing:1px;white-space:nowrap;font-size:15px}
+.stars i{color:var(--line);font-style:normal}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.gh{font-size:14px;font-weight:700;color:var(--mute);margin:22px 0 2px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw;text-align:center}
+</style>
+
+<style>
+/* Home */
+.hero{background:var(--sun);color:var(--onsun);padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left))}
+.hero .in{max-width:640px;margin:0 auto}
+.hero .top{display:flex;align-items:center;justify-content:space-between}
+.hero h1{font-size:clamp(34px,10vw,48px);letter-spacing:-.5px}
+.hero p{margin:2px 0 14px;font-size:17px;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:rgba(255,255,255,.38);border-radius:14px;padding:8px 10px}
+.kpi b{display:block;font-size:26px;line-height:1.05;font-weight:800}
+.kpi span{font-size:13px;font-weight:600}
+.cont{margin-top:12px;width:100%;justify-content:space-between;flex-wrap:wrap;text-align:left;column-gap:12px;row-gap:0;background:var(--onsun);color:#fff6e6}
+.cont span+span{font-weight:500;opacity:.85;font-size:15px}
+.tod{margin-top:18px}
+.tod .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.tod h2{font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:var(--sh)}
+.tile:active{transform:scale(.985)}
+.tile .g{position:absolute;top:6px;right:12px;font-size:34px;font-weight:800;color:var(--sun);line-height:1.2}
+.tile b{font-size:18px;line-height:1.15}
+.tile small{color:var(--mute);font-size:14px;line-height:1.3}
+</style>
+
+<style>
+/* Worked solutions */
+.sol{display:flex;flex-direction:column;gap:10px}
+.st{border-collapse:collapse;font-size:15px;width:auto}
+.st th{font-weight:600;color:var(--mute);font-size:13px;text-align:left;padding:2px 14px 2px 0}
+.st td{padding:2px 14px 2px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.rule{margin:0;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:15px}
+.ssteps{margin:0;padding-left:22px;font-size:15px}
+.ssteps li{margin:2px 0}
+.pscroll{overflow-x:auto;margin:0 -4px;padding:2px 4px}
+.parts{display:grid;grid-template-columns:repeat(var(--n),max-content);width:max-content;margin:0 auto;row-gap:2px;font-variant-numeric:tabular-nums}
+.pr{display:contents}
+.pr span{padding:3px 12px;font-size:19px;font-weight:600;white-space:nowrap;text-align:center}
+.pr span:first-child{text-align:right}
+.pr span:last-child:not(:first-child){text-align:left}
+.pr span+span{border-left:2.5px solid var(--ink)}
+.pr.ph span{font-size:13px;color:var(--mute);font-weight:600;border-color:var(--line)}
+.pr.last span{font-weight:800;color:var(--ink)}
+.parts.sm .pr span{font-size:15px;padding:3px 8px}
+.pn{grid-column:1/-1;contain:inline-size;font-size:14px;color:var(--mute);text-align:center;padding:0 4px 6px;line-height:1.35}
+.hide{display:none!important}
+.final{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:18px}
+.final b{background:var(--sun);color:var(--onsun);border-radius:12px;padding:2px 14px;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.stepper{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stepper .btn{flex:1;min-width:110px}
+</style>
+
+<style>
+/* Quiz */
+.qz{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+.qtop{display:flex;align-items:center;gap:8px;padding:calc(4px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left))}
+.qmeta{flex:1;display:flex;gap:14px;justify-content:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.qmeta span{color:var(--mute)}
+.qbar{height:8px;background:var(--key);margin:0 16px;border-radius:8px;overflow:hidden}
+.qbar i{display:block;height:100%;width:100%;background:var(--sun);border-radius:8px;transform-origin:left}
+.qbar.low i{background:var(--red)}
+.qmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px;text-align:center;gap:6px;max-width:640px;width:100%;margin:0 auto}
+.qlabel{color:var(--mute);font-size:15px;font-weight:600}
+.qtext{font-size:clamp(38px,13vw,66px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.qtext.l{font-size:clamp(30px,10vw,54px)}
+.qtext.xl{font-size:clamp(25px,8vw,44px)}
+.qans{min-width:60%;min-height:64px;border-bottom:3px solid var(--line);font-size:clamp(34px,11vw,52px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2;padding:0 10px}
+.qans.ph{color:var(--line)}
+.qans.ok{color:var(--ok);border-color:var(--ok)}
+.qans.bad{color:var(--red);border-color:var(--red);animation:sh .26s}
+.qans.rev{color:var(--mute)}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qhint{min-height:22px;color:var(--mute);font-size:15px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));max-width:560px;width:100%;margin:0 auto}
+.pad button{height:clamp(52px,8.4vh,66px);border-radius:16px;background:var(--key);font-size:28px;font-weight:700;user-select:none;-webkit-user-select:none}
+.pad button:active,.pad button.dn{background:var(--line)}
+.pad .fn{font-size:17px;background:var(--soft)}
+.pad .zero{grid-column:span 2}
+.pad .go{background:var(--sun);color:var(--onsun)}
+.pad button[disabled]{opacity:.3}
+.pad svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+</style>
+
+<style>
+/* Result, sheet, report */
+.res{background:var(--sun);color:var(--onsun);padding:calc(18px + env(safe-area-inset-top)) 16px 22px;text-align:center}
+.res .big{font-size:clamp(56px,18vw,88px);font-weight:800;line-height:1}
+.res .lbl{font-weight:700;font-size:18px}
+.res .msg{margin:8px auto 0;max-width:440px;font-size:17px;font-weight:500}
+.res .stars{color:var(--onsun);font-size:28px}
+.res .stars i{color:rgba(36,23,10,.25)}
+.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rk div{background:var(--soft);border-radius:14px;padding:8px;text-align:center}
+.rk b{display:block;font-size:22px;font-weight:800;line-height:1.1}
+.rk span{font-size:13px;color:var(--mute);font-weight:600}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.acts .btn{flex:1;min-width:130px}
+.rv{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rv .m{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;background:var(--ok);color:#fff}
+.rv .m.no{background:var(--red)}
+.rv .q{flex:1;font-weight:600}
+.rv .q small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.rv .tm{color:var(--mute);font-size:14px}
+.rv .btn{min-height:40px;padding:4px 12px;font-size:15px}
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,14,6,.45)}
+#sheet[hidden]{display:none}
+#sheet .pan{background:var(--bg);width:100%;max-width:680px;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet .sh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#sheet .sh h2{flex:1;font-size:22px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bars .br{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
+.bars .tr{height:12px;background:var(--key);border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--sun);border-radius:6px}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:90px}
+.days i{display:block;background:var(--sun);border-radius:4px 4px 2px 2px;min-height:3px}
+.days i.z{background:var(--key)}
+.skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.skg button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:44px}
+.skg b{display:block;font-size:15px;line-height:1.2}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;min-height:56px}
+.fact span{color:var(--sun);filter:brightness(.8)}
+.fact.cov span{color:transparent;background:var(--key);border-radius:8px}
+input.in,textarea.in{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);min-height:56px}
+.sw{width:56px;height:34px;border-radius:20px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--sun)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+.mode{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}
+.mode .g{font-size:26px;font-weight:800;color:var(--sun);width:64px;text-align:center;flex:none;line-height:1.1}
+.mode b{font-size:18px;display:block;line-height:1.2}
+.mode small{color:var(--mute);font-size:14px;display:block;line-height:1.35}
+.mode em{font-style:normal;font-weight:700;font-size:14px}
+</style>
+
+<main id="view" aria-live="polite"><div class="wrap"><p style="padding-top:40px">Loading Vedic Sprint…</p></div></main>
+<div id="sheet" hidden><div class="pan" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh"><h2 id="shT"></h2><button class="ib" data-a="shclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="shB"></div></div></div>
+
+<script>
+/* ===== Maths engine: question generators, step-by-step solvers, by-heart facts ===== */
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MI = '−'; // minus sign
+const X = '×';
+const sd = d => (d < 0 ? MI : '+') + Math.abs(d);              // "+3", "−7"
+const pm = (x, d) => `${x} ${d < 0 ? MI : '+'} ${Math.abs(d)}`;  // "13 + 6"
+const par = d => (d < 0 ? `(${MI}${-d})` : `${d}`);           // "(−3)"
+const neg = n => (n < 0 ? MI + (-n) : String(n));
+const pad = (n, w) => String(n).padStart(w, '0');
+const ORD = ['1st', '2nd', '3rd', '4th', '5th'];
+const digitsWord = w => `${w} digit${w > 1 ? 's' : ''}`;
+
+/* Carry / borrow resolution across parts, right to left. W[i] = digit width of part i (i>=1). */
+function resolve(parts, W) {
+  const n = parts.length, M = i => 10 ** W[i];
+  const ok = (v, i) => v >= 0 && v < M(i);
+  const show = (v, i) => (i === 0 ? neg(v) : ok(v, i) ? pad(v, W[i]) : neg(v));
+  const cat = a => a.map((v, i) => (i === 0 ? String(v) : pad(v, W[i]))).join('').replace(/^0+(?=\d)/, '');
+  const rows = [{ cells: parts.map(show) }];
+  if (!parts.some((v, i) => i > 0 && !ok(v, i))) return { rows, answer: cat(parts) };
+  const cin = Array(n + 1).fill(0), out = parts.slice(), notes = [];
+  for (let i = n - 1; i >= 1; i--) {
+    const v = parts[i] + cin[i + 1], c = Math.floor(v / M(i)), r = v - c * M(i);
+    cin[i] = c; out[i] = r;
+    const expr = cin[i + 1] ? `${neg(parts[i])} ${cin[i + 1] > 0 ? '+' : MI} ${Math.abs(cin[i + 1])} = ${neg(v)}` : neg(v);
+    if (c > 0) notes.push(`${expr} \u2192 keep ${pad(r, W[i])}, carry ${c} left`);
+    else if (c < 0) notes.push(`${expr} is negative \u2192 borrow ${-c} from the left: ${neg(v)} + ${-c * M(i)} = ${pad(r, W[i])}`);
+    else if (cin[i + 1]) notes.push(expr);
+  }
+  out[0] = parts[0] + cin[1];
+  if (cin[1]) notes.push(`${neg(parts[0])} ${cin[1] > 0 ? '+' : MI} ${Math.abs(cin[1])} = ${out[0]}`);
+  rows.push({ cells: parts.map((v, i) => (cin[i + 1] ? `${show(v, i)} ${cin[i + 1] > 0 ? '+' : MI} ${Math.abs(cin[i + 1])}` : i ? pad(out[i], W[i]) : show(v, i))), note: 'From the right: ' + notes.join('; ') });
+  rows.push({ cells: out.map(show) });
+  return { rows, answer: cat(out) };
+}
+
+/* Difference pairs by level for the "near a base" skills */
+function diffPair(level) {
+  const two = (lo, hi) => { const a = R(lo, hi); let b; do b = R(lo, hi); while (b === a); return [a, b]; };
+  const s = () => (Math.random() < 0.5 ? -1 : 1);
+  switch (level) {
+    case 1: return two(1, 9);
+    case 2: return two(1, 9).map(x => -x);
+    case 3: return shuffle([R(1, 5), -R(1, 5)]);
+    case 4: { let a, b; do { a = s() * R(1, 9); b = s() * R(1, 9); } while (a === b); return [a, b]; }
+    default: { let a, b; do { a = s() * R(11, 19); b = s() * R(11, 19); } while (a === b); return [a, b]; }
+  }
+}
+const zeros = B => String(B).length - 1;
+
+/* Per-question time limits (seconds) by skill and level, as in the original app */
+const TIMES = {
+  1: [10, 15, 20, 25, 30], 2: [15, 15, 30, 45, 90], 3: [30, 45, 60, 75, 120], 4: [30, 60, 75, 90, 150],
+  5: [30, 30, 60, 90, 120], 6: [45, 45, 75, 120, 150], 7: [75, 90, 120, 150, 180], 8: [60, 90, 120, 150, 180],
+  9: [15, 20, 25, 30, 35], 10: [20, 25, 30, 35, 40], 11: [25, 30, 40, 50, 60], 12: [15, 20, 30, 60, 60],
+  13: [15, 20, 25, 30, 35], 14: [15, 20, 25, 30, 35], 15: [45, 60, 60, 75, 90], 16: [60, 75, 75, 90, 120],
+  17: [90, 120, 120, 150, 180], 18: [20, 25, 30, 35, 40], 19: [15, 20, 25, 30, 35]
+};
+
+/* ---------- Skill definitions ---------- */
+const SKILLS = [];
+const def = o => SKILLS.push(o);
+
+// helpers for solution objects
+const baseTable = (rows, head = ['Number', 'Base', 'Difference']) => ({ head, rows });
+
+def({
+  id: 1, name: 'Numbers from 11 to 19', group: 'Near a base', eg: `19${X}14, 18${X}13`,
+  when: 'Both numbers lie between 11 and 19 (base 10).',
+  how: [
+    'Write each number’s difference from 10.',
+    'Left part: one number plus the other’s difference (cross-add).',
+    'Right part: multiply the two differences. It keeps 1 digit (base 10 has one zero); carry any extra to the left.'
+  ],
+  sample: [13, 16],
+  gen(l) { const [lo, hi] = [[11, 13], [11, 15], [11, 17], [14, 17], [14, 19]][l - 1]; let a = R(lo, hi), b; do b = R(lo, hi); while (b === a); return this.make(a, b); },
+  make(a, b) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b } }; },
+  solve({ a, b }) {
+    const d1 = a - 10, d2 = b - 10, r = resolve([a + d2, d1 * d2], [0, 1]);
+    return {
+      table: baseTable([[a, 10, sd(d1)], [b, 10, sd(d2)]]),
+      rule: 'Right part has 1 digit = number of zeros in the base (10).',
+      head: ['1st part', '2nd part (1 digit)'],
+      rows: [{ cells: [pm(a, d2), `${d1} ${X} ${d2}`], note: 'Cross-add  |  multiply the differences' }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+function nearBase(name, id, extra) { return Object.assign({ id, name, group: 'Near a base' }, extra); }
+
+def(nearBase('Same base (100, 1000)', 2, {
+  eg: `113${X}112, 91${X}87`,
+  when: 'Both numbers are close to the same power of ten: 100 or 1000.',
+  how: [
+    'Write each number’s difference from the base (+ above, − below).',
+    'Left part: one number plus the other’s difference.',
+    'Right part: product of the differences, with as many digits as the base has zeros.',
+    'Carry extra digits to the left; if the right part is negative, borrow from the left.'
+  ],
+  sample: [112, 107, 100],
+  gen(l) { const B = pick([100, 1000]); const [d1, d2] = diffPair(l); return this.make(B + d1, B + d2, B); },
+  make(a, b, B) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, B } }; },
+  solve({ a, b, B }) {
+    const n = zeros(B), d1 = a - B, d2 = b - B, r = resolve([a + d2, d1 * d2], [0, n]);
+    return {
+      table: baseTable([[a, B, sd(d1)], [b, B, sd(d2)]]),
+      rule: `Right part has ${digitsWord(n)} = number of zeros in the base (${B}).`,
+      head: ['1st part', `2nd part (${digitsWord(n)})`],
+      rows: [{ cells: [pm(a, d2), `${par(d1)} ${X} ${par(d2)}`], note: 'Cross-add  |  multiply the differences' }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+def(nearBase('Same working base (200, 3000…)', 3, {
+  eg: `213${X}212, 191${X}187`,
+  when: 'Both numbers are close to the same multiple of 100 or 1000 (e.g. 2×100 = 200).',
+  how: [
+    'Working base = k × 100 (or k × 1000). Write the differences from it.',
+    'Left part: k × (one number + the other’s difference).',
+    'Right part: product of the differences, with as many digits as the zeros in 100 (or 1000).',
+    'Carry or borrow between the parts as needed.'
+  ],
+  sample: [214, 208, 2, 100],
+  gen(l) { const k = R(2, 4), B = pick([100, 1000]); const [d1, d2] = diffPair(l); return this.make(k * B + d1, k * B + d2, k, B); },
+  make(a, b, k, B) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, k, B } }; },
+  solve({ a, b, k, B }) {
+    const n = zeros(B), d1 = a - k * B, d2 = b - k * B, r = resolve([k * (a + d2), d1 * d2], [0, n]);
+    return {
+      table: baseTable([[a, `${k} ${X} ${B}`, sd(d1)], [b, `${k} ${X} ${B}`, sd(d2)]], ['Number', 'Working base', 'Difference']),
+      rule: `Right part has ${digitsWord(n)} = number of zeros in ${B}.`,
+      head: ['1st part', `2nd part (${digitsWord(n)})`],
+      rows: [{ cells: [`${k} ${X} (${pm(a, d2)})`, `${par(d1)} ${X} ${par(d2)}`] }, { cells: [`${k} ${X} ${a + d2}`, neg(d1 * d2)] }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+def(nearBase('Different working bases', 4, {
+  eg: `413${X}612, 591${X}387`,
+  when: 'Numbers sit near different multiples of the same base, e.g. 500 and 400.',
+  how: [
+    'Write each as k × base + difference (503 = 5×100 + 3).',
+    '1st part: k₁ × k₂.',
+    '2nd part (cross): k₁ × d₂ + k₂ × d₁.',
+    '3rd part: d₁ × d₂. The 2nd and 3rd parts each keep as many digits as the base has zeros.'
+  ],
+  sample: [503, 402, 5, 4, 100],
+  gen(l) {
+    const B = pick([100, 1000]); let k1 = R(2, 5), k2; do k2 = R(2, 5); while (k2 === k1);
+    const [d1, d2] = diffPair(l); return this.make(k1 * B + d1, k2 * B + d2, k1, k2, B);
+  },
+  make(a, b, k1, k2, B) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, k1, k2, B } }; },
+  solve({ a, b, k1, k2, B }) {
+    const n = zeros(B), d1 = a - k1 * B, d2 = b - k2 * B, r = resolve([k1 * k2, k1 * d2 + k2 * d1, d1 * d2], [0, n, n]);
+    return {
+      table: baseTable([[a, `${k1} ${X} ${B}`, sd(d1)], [b, `${k2} ${X} ${B}`, sd(d2)]], ['Number', 'Working base', 'Difference']),
+      rule: `2nd and 3rd parts have ${digitsWord(n)} each = zeros in ${B}.`,
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [`${k1} ${X} ${k2}`, `${k1} ${X} ${par(d2)} + ${k2} ${X} ${par(d1)}`, `${par(d1)} ${X} ${par(d2)}`], note: 'Bases | cross-multiply | differences' }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+function splitBig(a, e) { const m = 10 ** e; return [Math.floor(a / m), a % m]; }
+
+def(nearBase('Different bases (1000 & 100)', 5, {
+  eg: `1013${X}112, 991${X}87`,
+  when: 'One number is near 1000 or 10000, the other near 100.',
+  how: [
+    'Write the differences from each base. Extra zeros (e) = zeros in the bigger base − zeros in the smaller base.',
+    'Split the bigger number: keep its last e digits aside (middle part).',
+    '1st part: the rest of the bigger number + the smaller number’s difference.',
+    '3rd part: product of the differences, with as many digits as the smaller base has zeros.'
+  ],
+  sample: [99993, 92, 100000, 100],
+  gen(l) { const B1 = pick([1000, 10000]), B2 = 100; const [d1, d2] = diffPair(l); return this.make(B1 + d1, B2 + d2, B1, B2); },
+  make(a, b, B1, B2) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, B1, B2 } }; },
+  solve({ a, b, B1, B2 }) {
+    const n = zeros(B2), e = zeros(B1) - n, d1 = a - B1, d2 = b - B2, [H, L] = splitBig(a, e);
+    const r = resolve([H + d2, L, d1 * d2], [0, e, n]);
+    return {
+      table: baseTable([[a, B1, sd(d1)], [b, B2, sd(d2)]]),
+      rule: `3rd part: ${digitsWord(n)} (zeros in ${B2}). Middle part: last ${digitsWord(e)} of ${a} (extra zeros in ${B1}).`,
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [pm(H, d2), pad(L, e), `${par(d1)} ${X} ${par(d2)}`], note: `Split ${a} as ${H} | ${pad(L, e)}` }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+def(nearBase('Different bases, same multiplier', 6, {
+  eg: `2013${X}212, 3996${X}387`,
+  when: 'Numbers are near k×1000 and k×100 with the same k (e.g. 2000 and 200).',
+  how: [
+    'Working bases k × 1000 and k × 100; write the differences.',
+    'Split the bigger number, keeping its last e digits aside (e = extra zeros).',
+    '1st part: k × (rest of bigger number + smaller number’s difference).',
+    '2nd part: k × (digits kept aside). 3rd part: product of the differences.'
+  ],
+  sample: [2013, 207, 2, 1000, 100],
+  gen(l) { const k = R(2, 4), B1 = pick([1000, 10000]), B2 = 100; const [d1, d2] = diffPair(l); return this.make(k * B1 + d1, k * B2 + d2, k, B1, B2); },
+  make(a, b, k, B1, B2) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, k, B1, B2 } }; },
+  solve({ a, b, k, B1, B2 }) {
+    const n = zeros(B2), e = zeros(B1) - n, d1 = a - k * B1, d2 = b - k * B2, [H, L] = splitBig(a, e);
+    const r = resolve([k * (H + d2), k * L, d1 * d2], [0, e, n]);
+    return {
+      table: baseTable([[a, `${k} ${X} ${B1}`, sd(d1)], [b, `${k} ${X} ${B2}`, sd(d2)]], ['Number', 'Working base', 'Difference']),
+      rule: `3rd part: ${digitsWord(n)} (zeros in ${B2}). 2nd part: ${digitsWord(e)} (extra zeros in ${B1}).`,
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [`${k} ${X} (${pm(H, d2)})`, `${k} ${X} ${L}`, `${par(d1)} ${X} ${par(d2)}`], note: `Split ${a} as ${H} | ${pad(L, e)}` }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+def(nearBase('Different bases, different multipliers', 7, {
+  eg: `6013${X}412, 3991${X}687`,
+  when: 'Numbers are near k₁×1000 and k₂×100 with different k (e.g. 4000 and 300).',
+  how: [
+    'Working bases k₁ × 1000 and k₂ × 100; write the differences d₁, d₂.',
+    'Split the bigger number into H | L, keeping its last e digits (L) aside.',
+    '1st part: k₂ × H + k₁ × d₂.',
+    '2nd part: k₂ × L. 3rd part: d₁ × d₂.'
+  ],
+  sample: [4003, 317, 4, 3, 1000, 100],
+  gen(l) {
+    let k1 = R(2, 4), k2; do k2 = R(2, 4); while (k2 === k1);
+    const B1 = pick([1000, 10000]), B2 = 100; const [d1, d2] = diffPair(l); return this.make(k1 * B1 + d1, k2 * B2 + d2, k1, k2, B1, B2);
+  },
+  make(a, b, k1, k2, B1, B2) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b, k1, k2, B1, B2 } }; },
+  solve({ a, b, k1, k2, B1, B2 }) {
+    const n = zeros(B2), e = zeros(B1) - n, d1 = a - k1 * B1, d2 = b - k2 * B2, [H, L] = splitBig(a, e);
+    const r = resolve([k2 * H + k1 * d2, k2 * L, d1 * d2], [0, e, n]);
+    return {
+      table: baseTable([[a, `${k1} ${X} ${B1}`, sd(d1)], [b, `${k2} ${X} ${B2}`, sd(d2)]], ['Number', 'Working base', 'Difference']),
+      rule: `3rd part: ${digitsWord(n)} (zeros in ${B2}). 2nd part: ${digitsWord(e)} (extra zeros in ${B1}).`,
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [`${k2} ${X} ${H} + ${k1} ${X} ${par(d2)}`, `${k2} ${X} ${L}`, `${par(d1)} ${X} ${par(d2)}`], note: `Split ${a} as ${H} | ${pad(L, e)}` }, ...r.rows], answer: r.answer
+    };
+  }
+}));
+
+def({
+  id: 8, name: 'One-line multiplication', group: 'Any numbers', eg: `47${X}73, 348${X}689`,
+  when: 'Any two 2-digit or 3-digit numbers (vertically and crosswise).',
+  how: [
+    '2-digit: [left×left] | [cross: left×right + right×left] | [right×right].',
+    '3-digit: five parts, each the sum of the digit pairs whose places add up (h×h | h×t+t×h | h×u+t×t+u×h | t×u+u×t | u×u).',
+    'Every part after the first keeps 1 digit; carry the rest leftwards, starting from the right.'
+  ],
+  sample: [26, 37],
+  gen(l) {
+    const dig = (lo, hi, n) => { let d; do { d = Array.from({ length: n }, () => R(lo, hi)); } while (n === 2 && d[0] === d[1]); return +d.join(''); };
+    const cfg = [[2, 5, 2, 5, 2], [2, 5, 6, 9, 2], [6, 9, 6, 9, 2], [2, 5, 2, 5, 3], [6, 9, 6, 9, 3]][l - 1];
+    let a, b; do { a = dig(cfg[0], cfg[1], cfg[4]); b = dig(cfg[2], cfg[3], cfg[4]); } while (a === b);
+    return this.make(a, b);
+  },
+  make(a, b) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b } }; },
+  solve({ a, b }) {
+    const A = String(a).split('').map(Number), Bd = String(b).split('').map(Number);
+    if (A.length === 2) {
+      const [a1, a0] = A, [b1, b0] = Bd;
+      const r = resolve([a1 * b1, a1 * b0 + a0 * b1, a0 * b0], [0, 1, 1]);
+      return {
+        rule: 'Each part after the first keeps 1 digit.', head: ['1st part', '2nd part', '3rd part'],
+        rows: [{ cells: [`${a1} ${X} ${b1}`, `${a1} ${X} ${b0} + ${a0} ${X} ${b1}`, `${a0} ${X} ${b0}`], note: 'Vertical | crosswise | vertical' }, ...r.rows], answer: r.answer
+      };
+    }
+    const [a2, a1, a0] = A, [b2, b1, b0] = Bd;
+    const r = resolve([a2 * b2, a2 * b1 + a1 * b2, a2 * b0 + a1 * b1 + a0 * b2, a1 * b0 + a0 * b1, a0 * b0], [0, 1, 1, 1, 1]);
+    const ex = [`${a2}${X}${b2}`, `${a2}${X}${b1} + ${a1}${X}${b2}`, `${a2}${X}${b0} + ${a1}${X}${b1} + ${a0}${X}${b2}`, `${a1}${X}${b0} + ${a0}${X}${b1}`, `${a0}${X}${b0}`];
+    const v = [a2 * b2, a2 * b1 + a1 * b2, a2 * b0 + a1 * b1 + a0 * b2, a1 * b0 + a0 * b1, a0 * b0];
+    return {
+      rule: 'Five parts, vertically and crosswise; each part after the first keeps 1 digit.',
+      steps: ex.map((e, i) => `${ORD[i]} part: ${e} = ${v[i]}`),
+      head: ['1st', '2nd', '3rd', '4th', '5th'], rows: r.rows, answer: r.answer
+    };
+  }
+});
+
+def({
+  id: 9, name: 'Numbers made of 3s, 6s, 9s', group: 'Special products', eg: `66${X}66, 66${X}33`,
+  when: 'Both numbers repeat one digit: 3, 6 or 9 (33, 666, 9999 …).',
+  how: [
+    'Multiply the two repeated digits: e.g. 6 × 3 = 18. Call the tens digit t and the units digit u (09 for 3 × 3).',
+    'With n = digits in the shorter number and m = digits in the longer: write (t+1) n−1 times, then t, then 9 (m−n) times, then (u−1) n−1 times, then u.',
+    'So 66 × 33 → (1+1) 1 (8−1) 8 = 2178, and 333 × 33 → 1 0 9 8 9.'
+  ],
+  sample: [66, 33],
+  gen(l) {
+    const rep = (d, n) => +String(d).repeat(n), D = [3, 6, 9];
+    let m, n;
+    if (l <= 3) m = n = l + 1; else if (l === 4) { n = 2; m = R(3, 5); } else { n = R(2, 4); m = R(n, 5); }
+    let x, y; do { x = rep(pick(D), m); y = rep(pick(D), n); } while (false);
+    return Math.random() < 0.5 ? this.make(x, y) : this.make(y, x);
+  },
+  make(a, b) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b } }; },
+  solve({ a, b }) {
+    const sa = String(a), sb = String(b), [L, S] = sa.length >= sb.length ? [sa, sb] : [sb, sa];
+    const m = L.length, n = S.length, prod = +L[0] * +S[0], t = Math.floor(prod / 10), u = prod % 10;
+    const cells = [], vals = [];
+    if (n > 1) { cells.push(`(${t}+1)` + (n > 2 ? ` ×${n - 1}` : '')); vals.push(String(t + 1).repeat(n - 1)); }
+    cells.push(String(t)); vals.push(String(t));
+    if (m > n) { cells.push('9' + (m - n > 1 ? ` ×${m - n}` : '')); vals.push('9'.repeat(m - n)); }
+    if (n > 1) { cells.push(`(${u}−1)` + (n > 2 ? ` ×${n - 1}` : '')); vals.push(String(u - 1).repeat(n - 1)); }
+    cells.push(String(u)); vals.push(String(u));
+    return {
+      table: { head: ['Digits', 'Product', 't | u'], rows: [[`${L[0]} ${X} ${S[0]}`, pad(prod, 2), `${t} | ${u}`]] },
+      rule: m === n ? `Both numbers have ${m} digits.` : `Longer number has ${m} digits, shorter has ${n}.`,
+      head: null,
+      rows: [{ cells, note: '(t+1)s | t | 9s | (u−1)s | u' }, { cells: vals }], answer: vals.join('').replace(/^0+(?=\d)/, '')
+    };
+  }
+});
+
+def({
+  id: 10, name: 'Last digits add to 10', group: 'Special products', eg: `48${X}42, 786${X}714`,
+  when: 'The unit digits add up to 10 and the rest of the two numbers is the same (128 × 122).',
+  how: [
+    'Split each number into the common front and the last digit: 12 | 8 and 12 | 2.',
+    'Left part: front × (front + 1).',
+    'Right part: product of the last digits, always written as 2 digits (09 for 1 × 9).'
+  ],
+  sample: [128, 122],
+  gen(l) { const [lo, hi] = [[3, 5], [6, 9], [10, 14], [15, 19], [20, 29]][l - 1]; const P = R(lo, hi), u = R(1, 9); return this.make(P * 10 + u, P * 10 + 10 - u); },
+  make(a, b) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b } }; },
+  solve({ a, b }) {
+    const P = Math.floor(a / 10), u1 = a % 10, u2 = b % 10, r = resolve([P * (P + 1), u1 * u2], [0, 2]);
+    return {
+      table: { head: ['Number', 'Split'], rows: [[a, `${P} | ${u1}`], [b, `${P} | ${u2}`]] },
+      rule: `Unit digits ${u1} + ${u2} = 10 and the rest (${P}) is identical. Right part has 2 digits.`,
+      head: ['1st part', '2nd part (2 digits)'],
+      rows: [{ cells: [`${P} ${X} (${P} + 1)`, `${u1} ${X} ${u2}`] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+def({
+  id: 11, name: 'Both numbers end in 5', group: 'Special products', eg: `45${X}55, 75${X}35`,
+  when: 'Both numbers end in 5.',
+  how: [
+    'Set the 5s aside: 95 × 65 → 9 and 6.',
+    'Left part: product + half the sum. If the sum is odd, subtract 1 before halving.',
+    'Right part: 25 if the sum is even, 75 if it is odd.'
+  ],
+  sample: [95, 65],
+  gen(l) {
+    const c = [[1, 9, 1, 9], [1, 9, 10, 19], [10, 19, 10, 19], [10, 19, 20, 29], [10, 19, 30, 49]][l - 1];
+    let x, y; do { x = R(c[0], c[1]); y = R(c[2], c[3]); } while (x === y);
+    return Math.random() < 0.5 ? this.make(10 * x + 5, 10 * y + 5) : this.make(10 * y + 5, 10 * x + 5);
+  },
+  make(a, b) { return { q: `${a} ${X} ${b}`, a: String(a * b), p: { a, b } }; },
+  solve({ a, b }) {
+    const x = Math.floor(a / 10), y = Math.floor(b / 10), s = x + y, odd = s % 2 === 1, h = odd ? (s - 1) / 2 : s / 2;
+    return {
+      table: { head: ['Number', 'Split'], rows: [[a, `${x} | 5`], [b, `${y} | 5`]] },
+      rule: `Sum ${x} + ${y} = ${s} is ${odd ? 'odd → right part 75' : 'even → right part 25'}.`,
+      head: ['1st part', '2nd part'],
+      rows: [{ cells: [`${x} ${X} ${y} + ${odd ? `(${s} − 1)` : s}/2`, odd ? '75' : '25'] }, { cells: [`${x * y} + ${h}`, odd ? '75' : '25'] }, { cells: [String(x * y + h), odd ? '75' : '25'] }],
+      answer: String(x * y + h) + (odd ? '75' : '25')
+    };
+  }
+});
+
+def({
+  id: 12, name: 'Squares of numbers ending in 5', group: 'Squares', eg: `45², 75²`,
+  when: 'Squaring any number that ends in 5.',
+  how: ['Set the 5 aside: 135 → 13.', 'Left part: 13 × (13 + 1) = 182.', 'Right part: always 25. So 135² = 18225.'],
+  sample: [135],
+  gen(l) { const [lo, hi] = [[1, 9], [10, 19], [20, 29], [30, 39], [40, 49]][l - 1]; return this.make(10 * R(lo, hi) + 5); },
+  make(a) { return { q: `${a}²`, a: String(a * a), p: { a } }; },
+  solve({ a }) {
+    const n = Math.floor(a / 10);
+    return {
+      table: { head: ['Number', 'Split'], rows: [[a, `${n} | 5`]] }, rule: '25 always stays as the right part.', head: ['1st part', '2nd part'],
+      rows: [{ cells: [`${n} ${X} (${n} + 1)`, '25'] }, { cells: [`${n} ${X} ${n + 1}`, '25'] }, { cells: [String(n * (n + 1)), '25'] }], answer: `${n * (n + 1)}25`
+    };
+  }
+});
+
+const nearD = l => [[1, 9], [-9, -1], [11, 19], [-19, -11], [21, 29]][l - 1];
+
+def({
+  id: 13, name: 'Squares near 50', group: 'Squares', eg: `31², 47²`,
+  when: 'Squaring numbers from about 21 to 79.',
+  how: ['Find the difference from 50 (57 → +7).', 'Left part: 25 + difference.', 'Right part: difference squared, written as 2 digits; carry any extra.'],
+  sample: [57],
+  gen(l) { const [lo, hi] = nearD(l); return this.make(50 + R(lo, hi)); },
+  make(a) { return { q: `${a}²`, a: String(a * a), p: { a } }; },
+  solve({ a }) {
+    const d = a - 50, r = resolve([25 + d, d * d], [0, 2]);
+    return {
+      table: { head: ['Number', 'Difference from 50'], rows: [[a, sd(d)]] }, rule: '25 is always the starting point of the left part; right part has 2 digits.',
+      head: ['1st part', '2nd part (2 digits)'], rows: [{ cells: [pm(25, d), `${par(d)}²`] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+def({
+  id: 14, name: 'Squares near 100', group: 'Squares', eg: `81², 94²`,
+  when: 'Squaring numbers close to 100.',
+  how: ['Find the difference from 100 (114 → +14).', 'Left part: number + difference.', 'Right part: difference squared as 2 digits; carry any extra.'],
+  sample: [114],
+  gen(l) { const [lo, hi] = nearD(l); return this.make(100 + R(lo, hi)); },
+  make(a) { return { q: `${a}²`, a: String(a * a), p: { a } }; },
+  solve({ a }) {
+    const d = a - 100, r = resolve([a + d, d * d], [0, 2]);
+    return {
+      table: baseTable([[a, 100, sd(d)]]), rule: 'Right part has 2 digits = zeros in 100.',
+      head: ['1st part', '2nd part (2 digits)'], rows: [{ cells: [pm(a, d), `${par(d)}²`] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+def({
+  id: 15, name: 'Squares near 200, 300…', group: 'Squares', eg: `186², 294²`,
+  when: 'Squaring numbers close to a multiple of 100 (or 1000).',
+  how: ['Working base k × 100; find the difference (213 → 2 × 100, +13).', 'Left part: k × (number + difference).', 'Right part: difference squared, with as many digits as the zeros in 100 (or 1000).'],
+  sample: [213],
+  gen(l) {
+    const [base, lo, hi] = [[200, 1, 9], [200, 11, 19], [300, 1, 19], [400, 1, 19], [2000, 1, 19]][l - 1];
+    let d; do d = R(lo, hi); while (d % 10 === 0);
+    return this.make(base + (Math.random() < 0.5 ? d : -d));
+  },
+  make(a) { return { q: `${a}²`, a: String(a * a), p: { a } }; },
+  solve({ a }) {
+    const B = a > 1000 ? 1000 : 100, k = Math.round(a / B), d = a - k * B, n = zeros(B), r = resolve([k * (a + d), d * d], [0, n]);
+    return {
+      table: baseTable([[a, `${k} ${X} ${B}`, sd(d)]], ['Number', 'Working base', 'Difference']), rule: `Right part has ${digitsWord(n)} = zeros in ${B}.`,
+      head: ['1st part', `2nd part (${digitsWord(n)})`],
+      rows: [{ cells: [`${k} ${X} (${pm(a, d)})`, `${par(d)}²`] }, { cells: [`${k} ${X} ${a + d}`, String(d * d)] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+const cubeD = l => (l === 1 ? R(1, 8) : l === 2 ? R(9, 15) : l === 3 ? -R(1, 7) : l === 4 ? -R(8, 14) : (Math.random() < 0.5 ? -R(15, 19) : R(16, 19)));
+
+def({
+  id: 16, name: 'Cubes near 100', group: 'Cubes', eg: `102³, 112³`,
+  when: 'Cubing numbers close to 100.',
+  how: ['Find the difference d from 100.', '1st part: 100 + 3 × d.', '2nd part: 3 × d² (2 digits). 3rd part: d³ (2 digits).', 'Carry right to left; a negative 3rd part borrows from the 2nd.'],
+  sample: [108],
+  gen(l) { return this.make(100 + cubeD(l)); },
+  make(a) { return { q: `${a}³`, a: String(a ** 3), p: { a } }; },
+  solve({ a }) {
+    const d = a - 100, r = resolve([100 + 3 * d, 3 * d * d, d ** 3], [0, 2, 2]);
+    return {
+      table: baseTable([[a, 100, sd(d)]]), rule: '2nd and 3rd parts have 2 digits each = zeros in 100.',
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [`100 + 3 ${X} ${par(d)}`, `3 ${X} ${par(d)}²`, `${par(d)}³`] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+def({
+  id: 17, name: 'Cubes near 200, 300…', group: 'Cubes', eg: `188³, 294³`,
+  when: 'Cubing numbers close to 200, 300, 400 or 500.',
+  how: ['Working base k × 100, difference d.', '1st part: k³ × 100 + k² × 3 × d.', '2nd part: k × 3 × d² (2 digits). 3rd part: d³ (2 digits).', 'Carry or borrow right to left.'],
+  sample: [206],
+  gen(l) { return this.make(100 * R(2, 5) + cubeD(l)); },
+  make(a) { return { q: `${a}³`, a: String(a ** 3), p: { a } }; },
+  solve({ a }) {
+    const k = Math.round(a / 100), d = a - 100 * k, r = resolve([100 * k ** 3 + 3 * k * k * d, 3 * k * d * d, d ** 3], [0, 2, 2]);
+    return {
+      table: baseTable([[a, `${k} ${X} 100`, sd(d)]], ['Number', 'Working base', 'Difference']), rule: '2nd and 3rd parts have 2 digits each = zeros in 100.',
+      head: ['1st part', '2nd part', '3rd part'],
+      rows: [{ cells: [`${k}³${X}100 + ${k}²${X}3${X}${par(d)}`, `${k}${X}3${X}${par(d)}²`, `${par(d)}³`] }, { cells: [`${100 * k ** 3} ${3 * k * k * d < 0 ? MI : '+'} ${Math.abs(3 * k * k * d)}`, String(3 * k * d * d), neg(d ** 3)] }, ...r.rows], answer: r.answer
+    };
+  }
+});
+
+const rootRange = l => [[51, 99], [101, 149], [151, 199], [201, 249], [251, 299]][l - 1];
+const SQ_END = { 1: [1, 9], 4: [2, 8], 9: [3, 7], 6: [4, 6], 5: [5], 0: [0] };
+const CU_END = { 0: 0, 1: 1, 2: 8, 3: 7, 4: 4, 5: 5, 6: 6, 7: 3, 8: 2, 9: 9 };
+
+def({
+  id: 18, name: 'Square roots of perfect squares', group: 'Roots', eg: `√21904, √20164`,
+  when: 'Finding the square root of a perfect square up to 5 digits.',
+  how: [
+    'Set the last 2 digits aside: 21904 → 219 | 04.',
+    'Find n with n² ≤ 219 < (n+1)²: here n = 14. That is the first part.',
+    'Last digit of the square fixes two choices: 1→1/9, 4→2/8, 9→3/7, 6→4/6, 5→5, 0→0.',
+    'If the front part ≥ n × (n+1), take the larger choice; otherwise the smaller.'
+  ],
+  sample: [148],
+  gen(l) { const [lo, hi] = rootRange(l); return this.make(R(lo, hi)); },
+  make(r) { return { q: `√${r * r}`, a: String(r), p: { r } }; },
+  solve({ r }) {
+    const S = r * r, L = Math.floor(S / 100), last = S % 100, u = S % 10;
+    let n = Math.floor(Math.sqrt(L)); while ((n + 1) ** 2 <= L) n++; while (n * n > L) n--;
+    const c = SQ_END[u], big = L >= n * (n + 1), dgt = c.length === 1 ? c[0] : big ? c[1] : c[0];
+    const steps = [
+      `${n}² = ${n * n} ≤ ${L} < ${(n + 1) ** 2} = ${n + 1}² → 1st part is ${n}`,
+      `The square ends in ${u}, so the root ends in ${c.join(' or ')}`
+    ];
+    if (c.length > 1) steps.push(`${L} ${big ? '≥' : '<'} ${n} ${X} ${n + 1} = ${n * (n + 1)} → take the ${big ? 'larger' : 'smaller'}: ${dgt}`);
+    return {
+      table: { head: ['Number', 'Split'], rows: [[S, `${L} | ${pad(last, 2)}`]] }, rule: 'Keep the last 2 digits aside.', steps,
+      head: ['1st part', '2nd part'], rows: [{ cells: [String(n), String(dgt)] }], answer: String(r)
+    };
+  }
+});
+
+def({
+  id: 19, name: 'Cube roots of perfect cubes', group: 'Roots', eg: `∛32768, ∛1906624`,
+  when: 'Finding the cube root of a perfect cube.',
+  how: [
+    'Set the last 3 digits aside: 2406104 → 2406 | 104.',
+    'Find n with n³ ≤ 2406 < (n+1)³: here n = 13. That is the first part.',
+    'The last digit of the cube fixes the last digit of the root: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0.'
+  ],
+  sample: [134],
+  gen(l) { const [lo, hi] = rootRange(l); return this.make(R(lo, hi)); },
+  make(r) { return { q: `∛${r ** 3}`, a: String(r), p: { r } }; },
+  solve({ r }) {
+    const C = r ** 3, L = Math.floor(C / 1000), last = C % 1000, u = C % 10;
+    let n = Math.floor(Math.cbrt(L)); while ((n + 1) ** 3 <= L) n++; while (n ** 3 > L) n--;
+    const dgt = CU_END[u];
+    return {
+      table: { head: ['Number', 'Split'], rows: [[C, `${L} | ${pad(last, 3)}`]] }, rule: 'Keep the last 3 digits aside.',
+      steps: [`${n}³ = ${n ** 3} ≤ ${L} < ${(n + 1) ** 3} = ${n + 1}³ → 1st part is ${n}`, `The cube ends in ${u}, so the root ends in ${dgt}`],
+      head: ['1st part', '2nd part'], rows: [{ cells: [String(n), String(dgt)] }], answer: String(r)
+    };
+  }
+});
+
+const SKILL = Object.fromEntries(SKILLS.map(s => [s.id, s]));
+function skillQ(id, level) { const s = SKILL[id], o = s.gen(level); return Object.assign(o, { kind: 'skill', skill: id, level, t: TIMES[id][level - 1] }); }
+function sampleQ(id) { const s = SKILL[id], o = s.make(...s.sample); return Object.assign(o, { kind: 'skill', skill: id }); }
+function solveQ(q) { return q.kind === 'skill' ? SKILL[q.skill].solve(q.p) : null; }
+
+/* ---------- Know by heart ---------- */
+const SUP = { 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', 0: '⁰' };
+const sup = n => String(n).split('').map(c => SUP[c]).join('');
+const pct = (num, den) => String(+(100 * num / den).toFixed(2));
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const MULTS = [[[2, 3], [2, 5], [3, 5], [4, 5]], [[3, 4], [5, 6], [3, 8], [5, 8], [7, 8]], [[2, 7], [3, 7], [4, 7], [5, 7], [6, 7]], [[2, 9], [4, 9], [5, 9], [7, 9], [8, 9]]];
+const fracGroups = () => [...range(0, 5).map(i => range(5 * i + 1, 5 * i + 5).map(x => [1, x])), ...MULTS];
+const fl = ([n, d]) => `${n}/${d}`;
+const glabel = fr => fr.map(fl).join(', ');
+
+const BH = [
+  { id: 'tb', name: 'Tables (basic)', icon: `7${X}8`, groups: range(2, 20).flatMap(t => [[1, 5], [6, 10]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }))) },
+  { id: 'ta', name: 'Tables (advanced)', icon: `17${X}14`, groups: range(2, 20).flatMap(t => [[11, 15], [16, 20]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }))) },
+  { id: 'td', name: 'Tables on demand', icon: `n${X}k`, custom: true, groups: [] },
+  { id: 'sq', name: 'Squares', icon: '23²', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}²–${5 * i + 5}²`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}²`, String(x * x)]) })) },
+  { id: 'cu', name: 'Cubes', icon: '12³', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}³–${5 * i + 5}³`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}³`, String(x ** 3)]) })) },
+  { id: 'sr', name: 'Square roots', icon: '√7', note: '3 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `√${a}–√${b}`, facts: range(a, b).map(x => [`√${x}`, Number.isInteger(Math.sqrt(x)) ? String(Math.sqrt(x)) : Math.sqrt(x).toFixed(3)]) })) },
+  { id: 'cr', name: 'Cube roots', icon: '∛4', note: '2 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `∛${a}–∛${b}`, facts: range(a, b).map(x => [`∛${x}`, Number.isInteger(Math.round(Math.cbrt(x) * 1e9) / 1e9) ? String(Math.round(Math.cbrt(x))) : Math.cbrt(x).toFixed(2)]) })) },
+  { id: 'ix', name: 'Indices', icon: '2¹⁰', groups: [[2, 1, 5], [2, 6, 10], [3, 1, 5], [3, 6, 10], [5, 1, 5], [7, 1, 5], [11, 1, 5]].map(([b, x, y]) => ({ label: `${b}${sup(x)}–${b}${sup(y)}`, facts: range(x, y).map(e => [`${b}${sup(e)}`, String(b ** e)]) })) },
+  { id: 'rp', name: 'Reciprocal ⇒ %', icon: '1/8', note: 'answer in %, up to 2 decimals', groups: fracGroups().map(fr => ({ label: glabel(fr), facts: fr.map(([n, d]) => [`${n}/${d}`, pct(n, d), `${n}/${d} = ${pct(n, d)}%`]) })) },
+  { id: 'pc', name: 'Percentage ⇒ fraction', icon: '12.5%', note: 'answer as a fraction, e.g. 1/8', slash: true, groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d)).join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%`, `${n}/${d}`, `${pct(n, d)}% = ${n}/${d}`]) })) },
+  {
+    id: 'pi', name: 'Percentage increase', icon: '25%↑', note: 'a × b stays constant: a rises by the %, by what % does b fall?',
+    groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d) + '↑').join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%↑ → ?%↓`, pct(n, n + d), `${n}/${d} ↑ → ${n}/${n + d} ↓ = ${pct(n, n + d)}%`]) }))
+  },
+  {
+    id: 'pd', name: 'Percentage decrease', icon: '20%↓', note: 'a × b stays constant: a falls by the %, by what % does b rise?',
+    groups: fracGroups().map(fr => fr.filter(([n, d]) => d > n)).map(fr => ({ label: fr.map(([n, d]) => pct(n, d) + '↓').join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%↓ → ?%↑`, pct(n, d - n), `${n}/${d} ↓ → ${n}/${d - n} ↑ = ${pct(n, d - n)}%`]) }))
+  }
+];
+const BHM = Object.fromEntries(BH.map(m => [m.id, m]));
+function tablesOnDemand(t, a, b) { return { label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }; }
+function factQ(f, mod) { return { kind: 'fact', q: f[0], a: f[1], hint: f[2] || `${f[0]} = ${f[1]}`, mod, t: 10 }; }
+function memoryQ() {
+  const m = pick(BH.filter(x => !x.custom)), g = pick(m.groups), f = pick(g.facts);
+  return factQ(f, m.id);
+}
+
+if (typeof module !== 'undefined') module.exports = { SKILLS, SKILL, TIMES, skillQ, sampleQ, solveQ, BH, BHM, tablesOnDemand, factQ, memoryQ, resolve };
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IC = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
+  del: '<svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>'
+};
+
+/* ---------- storage ---------- */
+const KEY = 'vedic-sprint-v1';
+const blank = () => ({ v: 1, sk: {}, bh: {}, ch: {}, hist: [], stats: { ans: 0, ok: 0, days: {} }, set: { sound: true } });
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) { const o = JSON.parse(raw); S = Object.assign(blank(), o); S.stats = Object.assign(blank().stats, o.stats || {}); S.set = Object.assign(blank().set, o.set || {}); } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dkey(new Date());
+function streak() {
+  const d = new Date(); let n = 0;
+  if (!S.stats.days[dkey(d)]) d.setDate(d.getDate() - 1);
+  while (S.stats.days[dkey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const starsOf = id => (S.sk[id] && S.sk[id].lv) || 0;
+const totalStars = () => SKILLS.reduce((a, s) => a + starsOf(s.id), 0);
+const starStr = (n, max = 5) => `<span class="stars" aria-label="${n} of ${max} stars">${'★'.repeat(n)}<i>${'★'.repeat(max - n)}</i></span>`;
+const fmtS = s => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : `${s.toFixed(1)} s`);
+const INSTALL_TIP = /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+const SK_GROUPS = ['Near a base', 'Any numbers', 'Special products', 'Squares', 'Cubes', 'Roots'];
+
+/* ---------- sound ---------- */
+let AC = null;
+function beep(ok) {
+  if (!S.set.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.setValueAtTime(ok ? 784 : 160, t);
+    if (ok) o.frequency.setValueAtTime(1046, t + 0.07);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(ok ? 0.16 : 0.08, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + (ok ? 0.2 : 0.28));
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.3);
+  } catch (e) {}
+}
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- router ---------- */
+const stack = [];
+let QZ = null, RES = null, EX = null, OWN = null, CH = { src: 'tricks', lv: 1 }, TD = { n: 23, r: '1-10' }, COV = false;
+function go(v, p = {}, replace = false) { if (replace) stack.pop(); stack.push({ v, p }); render(); }
+function back() { if (QZ && !QZ.done) QZ.done = true; QZ = null; if (stack.length > 1) stack.pop(); render(); }
+function render() {
+  const { v, p } = stack[stack.length - 1];
+  $('#view').innerHTML = V[v](p);
+  $('#view').scrollTop = 0;
+}
+const bar = (title, right = '') => `<div class="bar"><button class="ib" data-a="back" aria-label="Back">${IC.back}</button><h1>${esc(title)}</h1>${right}</div>`;
+
+/* ---------- solution rendering ---------- */
+function solHTML(q, sol, upto = 99) {
+  let h = '<div class="sol">';
+  if (sol.table) h += `<div class="pscroll"><table class="st"><thead><tr>${sol.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${sol.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (sol.rule) h += `<p class="rule">${esc(sol.rule)}</p>`;
+  if (sol.steps) h += `<ol class="ssteps">${sol.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  const n = sol.head ? sol.head.length : Math.max(...sol.rows.map(r => r.cells.length));
+  const long = n > 3 || sol.rows.some(r => r.cells.join('').length > (n === 2 ? 26 : 16));
+  const cell = c => esc(long ? c.replace(/ \u00d7 /g, '\u00d7') : c);
+  h += `<div class="pscroll"><div class="parts${long ? ' sm' : ''}" style="--n:${n}">`;
+  if (sol.head) h += `<div class="pr ph">${sol.head.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  sol.rows.forEach((r, i) => {
+    const hid = i >= upto ? ' hide' : '', last = i === sol.rows.length - 1 ? ' last' : '';
+    h += `<div class="pr${hid}${last}">${r.cells.map(c => `<span>${cell(c)}</span>`).join('')}</div>`;
+    if (r.note) h += `<div class="pn${hid}">${esc(r.note)}</div>`;
+  });
+  h += `</div></div><div class="final${upto < sol.rows.length ? ' hide' : ''}"><span>${esc(q.q)} =</span><b>${esc(sol.answer)}</b></div></div>`;
+  return h;
+}
+function openSheet(title, html) { $('#shT').textContent = title; $('#shB').innerHTML = html; $('#sheet').hidden = false; if (QZ) QZ.pauseAt = performance.now(); }
+function closeSheet() { $('#sheet').hidden = true; if (QZ && QZ.pauseAt) { const d = performance.now() - QZ.pauseAt; QZ.qT0 += d; QZ.t0 += d; if (QZ.bankEnd) QZ.bankEnd += d; QZ.pauseAt = 0; requestAnimationFrame(loop); } }
+function showSteps(q) {
+  if (q.kind === 'skill') openSheet(`${q.q} = ?`, `<p class="lead" style="margin:0 0 10px">Skill ${q.skill}: ${esc(SKILL[q.skill].name)}</p>` + solHTML(q, solveQ(q)));
+  else openSheet(q.q, `<div class="final"><b>${esc(q.a)}</b></div><p class="rule" style="margin-top:12px">${esc(q.hint)}</p>`);
+}
+
+/* ---------- views ---------- */
+const V = {};
+function suggestion() {
+  for (const s of SKILLS) { const lv = starsOf(s.id); if (lv < 5) return { id: s.id, l: lv + 1 }; }
+  return null;
+}
+V.home = () => {
+  const st = totalStars(), acc = S.stats.ans ? Math.round(100 * S.stats.ok / S.stats.ans) : 0;
+  const sg = suggestion();
+  const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  const tid = (doy % 19) + 1, tq = sampleQ(tid);
+  const bhDone = Object.values(S.bh).filter(x => x.stars >= 3).length;
+  return `<div class="hero"><div class="in"><div class="top"><h1>Vedic Sprint</h1><button class="ib" data-a="go" data-v="settings" aria-label="Settings">${IC.gear}</button></div>
+<p>Quick maths, the Vedic way: 19 tricks, 12 memory drills, 4 speed games.</p>
+${INSTALL_TIP ? `<p class="kpi" style="margin:-4px 0 12px;font-weight:600">Install it: tap Share, then “Add to Home Screen”. It then works offline with its own icon.</p>` : ''}
+<div class="kpis"><div class="kpi"><b class="num">${st}<small style="font-size:15px">/95</small></b><span>skill stars</span></div><div class="kpi"><b class="num">${S.stats.days[today()] || 0}</b><span>answered today</span></div><div class="kpi"><b class="num">${streak()}</b><span>day streak</span></div></div>
+${sg ? `<button class="btn cont" data-a="test" data-id="${sg.id}" data-l="${sg.l}"><span>Continue: Skill ${sg.id}, Level ${sg.l}</span><span>${esc(SKILL[sg.id].name)} →</span></button>` : ''}
+</div></div>
+<div class="wrap">
+<div class="card tod"><div class="hd"><h2>Trick of the day</h2><span class="muted small">Skill ${tid}</span></div><p class="lead" style="margin:0 0 10px">${esc(SKILL[tid].name)} — ${esc(SKILL[tid].when)}</p>${solHTML(tq, solveQ(tq))}<div class="stepper"><button class="btn" data-a="go" data-v="skill" data-id="${tid}">Learn this trick</button></div></div>
+<div class="tiles">
+<button class="tile" data-a="go" data-v="skills"><span class="g">19${'×'}14</span><b>Vedic tricks</b><small>19 skills, lessons, 5 levels each</small></button>
+<button class="tile" data-a="go" data-v="bh"><span class="g">12²</span><b>Know by heart</b><small>Tables, squares, roots, % facts${bhDone ? ` · ${bhDone} sets mastered` : ''}</small></button>
+<button class="tile" data-a="chal" data-src="tricks"><span class="g">60s</span><b>How quick are you?</b><small>Speed games on the tricks</small></button>
+<button class="tile" data-a="chal" data-src="memory"><span class="g">1/8</span><b>Check your memory</b><small>Speed games on by-heart facts</small></button>
+<button class="tile" data-a="go" data-v="own"><span class="g">∑</span><b>Create your own test</b><small>Mix any skills and drills</small></button>
+<button class="tile" data-a="go" data-v="report"><span class="g">${acc}%</span><b>Your report card</b><small>Stars, best times, history</small></button>
+</div>
+<p class="muted small" style="margin-top:22px">Progress is saved in this browser on this device. Back it up from Settings.</p>
+</div>`;
+};
+
+V.skills = () => {
+  let h = bar('Vedic tricks') + `<div class="wrap"><p class="lead" style="margin-top:14px">Learn each trick, practise it untimed, then clear Levels 1–5. Each level cleared earns a star.</p>`;
+  for (const g of SK_GROUPS) {
+    h += `<div class="gh">${g}</div>`;
+    for (const s of SKILLS.filter(s => s.group === g)) {
+      h += `<button class="row" data-a="go" data-v="skill" data-id="${s.id}"><span class="badge">${s.id}</span><span class="t"><b>${esc(s.name)}</b><small>${esc(s.eg)}</small></span>${starStr(starsOf(s.id))}</button>`;
+    }
+  }
+  return h + '</div>';
+};
+
+V.skill = p => {
+  const s = SKILL[p.id], rec = S.sk[s.id] || { lv: 0, best: {} };
+  if (!EX || EX.id !== s.id) EX = { id: s.id, q: sampleQ(s.id), upto: 99, lv: 1 };
+  const sol = solveQ(EX.q);
+  const total = sol.rows.length;
+  return bar(`Skill ${s.id}`) + `<div class="wrap">
+<h2 style="font-size:clamp(28px,8vw,40px);margin-top:16px">${esc(s.name)}</h2><p class="lead">${esc(s.when)}</p>
+<div class="card" style="margin-top:14px" id="exCard">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px"><b style="font-size:22px" class="num">${esc(EX.q.q)}</b><span class="muted small">${EX.upto >= total ? 'Worked example' : `Step ${EX.upto} of ${total}`}</span></div>
+${solHTML(EX.q, sol, EX.upto)}
+<div class="stepper">${EX.upto >= total ? `<button class="btn ghost" data-a="exstep" data-d="restart">Step through</button>` : `<button class="btn ghost" data-a="exstep" data-d="all">Show all</button><button class="btn" data-a="exstep" data-d="next">Next step</button>`}</div>
+<div style="display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="small muted">New example at level</span><div class="chips">${[1, 2, 3, 4, 5].map(l => `<button class="chip" data-a="exnew" data-l="${l}">${l}</button>`).join('')}</div></div>
+</div>
+<div class="h2">The method</div>
+<ol style="padding-left:22px;margin:0;font-size:17px">${s.how.map(x => `<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ol>
+<div class="h2">Practise without a timer</div>
+<p class="lead" style="margin:0 0 10px">Unlimited questions. Tap <b>Steps</b> on the keypad whenever you need the working.</p>
+<div class="chips">${[1, 2, 3, 4, 5].map(l => `<button class="chip" data-a="practice" data-id="${s.id}" data-l="${l}">Level ${l}</button>`).join('')}</div>
+<div class="h2">Level tests</div>
+<p class="lead" style="margin:0 0 4px">10 questions, a countdown on each. Run out of time and the test stops with the working shown.</p>
+${[1, 2, 3, 4, 5].map(l => { const b = rec.best && rec.best[l]; const done = rec.lv >= l; return `<button class="row" data-a="test" data-id="${s.id}" data-l="${l}"><span class="badge" style="${done ? 'background:var(--sun);color:var(--onsun)' : ''}">${done ? '★' : l}</span><span class="t"><b>Level ${l}</b><small>${TIMES[s.id][l - 1]} s per question${b ? ` · best ${fmtS(b)}` : ''}</small></span><span class="muted">Start →</span></button>`; }).join('')}
+</div>`;
+};
+
+V.bh = () => {
+  let h = bar('Know by heart') + `<div class="wrap"><p class="lead" style="margin-top:14px">Study a set, then test yourself against the clock. Faster times earn more stars.</p>`;
+  for (const m of BH) {
+    const n = m.groups.length, done = m.groups.filter((g, i) => (S.bh[`${m.id}:${i}`] || {}).stars >= 3).length;
+    h += `<button class="row" data-a="go" data-v="${m.custom ? 'td' : 'bhmod'}" data-id="${m.id}"><span class="badge" style="width:64px;font-size:15px">${esc(m.icon)}</span><span class="t"><b>${esc(m.name)}</b><small>${m.custom ? 'Any table you choose' : `${n} sets${done ? ` · ${done} mastered` : ''}`}</small></span><span class="muted">→</span></button>`;
+  }
+  return h + '</div>';
+};
+
+V.bhmod = p => {
+  const m = BHM[p.id];
+  return bar(m.name) + `<div class="wrap">${m.note ? `<p class="rule" style="margin-top:14px">${esc(m.note)}</p>` : ''}
+${m.id === 'pi' ? `<p class="lead small">If a rises by 1/x, b must fall by 1/(x+1) to keep a × b the same. Example: a up 20% (1/5) → b down 1/6 = 16.67%.</p>` : ''}
+${m.id === 'pd' ? `<p class="lead small">If a falls by 1/x, b must rise by 1/(x−1) to keep a × b the same. Example: a down 20% (1/5) → b up 1/4 = 25%.</p>` : ''}
+${m.groups.map((g, i) => { const r = S.bh[`${m.id}:${i}`]; return `<button class="row" data-a="go" data-v="study" data-id="${m.id}" data-g="${i}"><span class="t"><b class="num">${esc(g.label)}</b><small>${r ? `best ${fmtS(r.best)}` : 'not tried yet'}</small></span>${r ? starStr(r.stars) : '<span class="muted">→</span>'}</button>`; }).join('')}</div>`;
+};
+
+function groupOf(p) {
+  if (p.id === 'td') { const [a, b] = p.r.split('-').map(Number); return tablesOnDemand(+p.n, a, b); }
+  return BHM[p.id].groups[p.g];
+}
+V.study = p => {
+  const g = groupOf(p), m = BHM[p.id], key = p.id === 'td' ? `td:${p.n}:${p.r}` : `${p.id}:${p.g}`, r = S.bh[key];
+  return bar(g.label) + `<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 10px"><span class="muted">${esc(m.name)}${m.note ? ` · ${esc(m.note)}` : ''}</span><button class="chip" data-a="cover" aria-pressed="${COV}">${COV ? 'Show answers' : 'Hide answers'}</button></div>
+<div class="facts">${g.facts.map(f => `<button class="fact${COV ? ' cov' : ''}" data-a="peek">${f[0].includes('?') ? `${esc(f[0].split('?')[0])}<span>${esc(f[1])}</span>${esc(f[0].split('?')[1])}` : `${esc(f[0])} = <span>${esc(f[1])}</span>`}${f[2] && m.id !== 'rp' && m.id !== 'pc' ? `<small class="muted" style="display:block;font-size:13px;font-weight:500">${esc(f[2])}</small>` : ''}</button>`).join('')}</div>
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><div><b>Test this set</b><div class="small muted">${g.facts.length <= 5 ? g.facts.length * 2 : Math.min(g.facts.length, 20)} questions${r ? ` · best ${fmtS(r.best)}` : ''}</div></div><button class="btn" data-a="bhtest" data-id="${p.id}" data-g="${p.g ?? ''}" data-n="${p.n ?? ''}" data-r="${p.r ?? ''}">Test me</button></div></div>`;
+};
+
+V.td = () => bar('Tables on demand') + `<div class="wrap"><p class="lead" style="margin-top:14px">Pick any number and range to study and test.</p>
+<label class="small muted" for="tdN" style="display:block;margin-top:14px">Table of</label><input id="tdN" class="in num" type="number" inputmode="numeric" min="2" max="9999" value="${TD.n}">
+<div class="small muted" style="margin-top:14px">Multiply by</div><div class="chips" style="margin-top:6px">${['1-10', '11-20', '1-20'].map(r => `<button class="chip" data-a="tdr" data-r="${r}" aria-pressed="${TD.r === r}">${r.replace('-', '–')}</button>`).join('')}</div>
+<button class="btn wide" style="margin-top:18px" data-a="tdgo">Study this table</button>
+${Object.keys(S.bh).filter(k => k.startsWith('td:')).length ? `<div class="h2">Tried before</div>${Object.keys(S.bh).filter(k => k.startsWith('td:')).slice(-8).reverse().map(k => { const [, n, r] = k.split(':'); return `<button class="row" data-a="go" data-v="study" data-id="td" data-n="${esc(n)}" data-r="${esc(r)}"><span class="t"><b class="num">${esc(n)} × ${esc(r.replace('-', '–'))}</b><small>best ${fmtS(S.bh[k].best)}</small></span>${starStr(S.bh[k].stars)}</button>`; }).join('')}` : ''}</div>`;
+
+const MODES = [
+  { id: 'sprint', g: '60s', name: 'Gone in 60 seconds', d: 'Answer as many as you can in one minute. Skips allowed.' },
+  { id: 'super', g: '30', name: 'Super 30', d: '30 questions against an overall clock. Skips count against you.' },
+  { id: 'sudden', g: '⏱', name: 'Do it fast!', d: 'Endless questions, each on its own timer. One timeout ends the run.' },
+  { id: 'endure', g: '∞', name: 'Go on and on', d: 'A shrinking time bank; every correct answer tops it up.' }
+];
+const SUPER_MIN = [10, 15, 20, 30, 45];
+const chKey = (m, src, l) => `${m}:${src}:${src === 'memory' ? 0 : l}`;
+function chBest(k) { const r = S.ch[k]; if (!r) return 'No record yet'; return r.m === 'super' ? `Best ${r.ok}/30 in ${fmtS(r.t)}` : r.m === 'sprint' ? `Best ${r.ok} correct` : `Best ${r.ok} in a row`; }
+V.chal = () => {
+  const mem = CH.src === 'memory';
+  return bar(mem ? 'Check your memory' : 'How quick are you?') + `<div class="wrap">
+<div class="chips" style="margin-top:14px"><button class="chip" data-a="chsrc" data-src="tricks" aria-pressed="${!mem}">Vedic tricks</button><button class="chip" data-a="chsrc" data-src="memory" aria-pressed="${mem}">By-heart facts</button></div>
+${mem ? '<p class="lead">Questions mix tables, squares, cubes, roots, indices, reciprocals and percentages.</p>' : `<p class="lead">Questions mix all 19 tricks at the level you pick.</p><div class="chips" style="margin-top:8px">${[1, 2, 3, 4, 5].map(l => `<button class="chip" data-a="chlv" data-l="${l}" aria-pressed="${CH.lv === l}">Level ${l}</button>`).join('')}</div>`}
+<div style="margin-top:16px">${MODES.map(m => `<button class="mode" data-a="chgo" data-m="${m.id}"><span class="g">${m.g}</span><span><b>${m.name}</b><small>${m.d}${m.id === 'super' ? ` Limit: ${mem ? 5 : SUPER_MIN[CH.lv - 1]} min.` : ''}</small><em>${chBest(chKey(m.id, CH.src, CH.lv))}</em></span></button>`).join('')}</div></div>`;
+};
+
+V.own = () => {
+  OWN = OWN || { sk: new Set([1, 12]), bh: new Set(), lv: 1, n: 20, timer: false };
+  const ch = (a, v, on, label) => `<button class="chip" data-a="${a}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  return bar('Create your own test') + `<div class="wrap">
+<div class="h2">Vedic tricks</div><div class="chips">${SKILLS.map(s => ch('ownsk', s.id, OWN.sk.has(s.id), `${s.id}. ${esc(s.name)}`)).join('')}</div>
+<div class="small muted" style="margin-top:12px">Level for tricks</div><div class="chips" style="margin-top:6px">${[1, 2, 3, 4, 5].map(l => ch('ownlv', l, OWN.lv === l, `Level ${l}`)).join('')}</div>
+<div class="h2">Know by heart</div><div class="chips">${BH.filter(m => !m.custom).map(m => ch('ownbh', m.id, OWN.bh.has(m.id), esc(m.name))).join('')}</div>
+<div class="h2">Test settings</div><div class="chips">${[10, 20, 30, 50].map(n => ch('ownn', n, OWN.n === n, `${n} questions`)).join('')}</div>
+<div class="tg"><span>Countdown on each question<br><small class="muted">Uses each trick’s level time; 10 s for facts</small></span><button class="sw" role="switch" data-a="owntimer" aria-checked="${OWN.timer}" aria-label="Countdown on each question"></button></div>
+<button class="btn wide" style="margin-top:18px" data-a="owngo" ${OWN.sk.size + OWN.bh.size ? '' : 'disabled'}>I am ready →</button></div>`;
+};
+
+V.report = () => {
+  const acc = S.stats.ans ? Math.round(100 * S.stats.ok / S.stats.ans) : 0;
+  const days = []; const d = new Date(); d.setDate(d.getDate() - 13);
+  for (let i = 0; i < 14; i++) { days.push([dkey(d), S.stats.days[dkey(d)] || 0, d.getDate()]); d.setDate(d.getDate() + 1); }
+  const mx = Math.max(10, ...days.map(x => x[1]));
+  const mods = BH.filter(m => !m.custom).map(m => { const n = m.groups.length, done = m.groups.filter((g, i) => (S.bh[`${m.id}:${i}`] || {}).stars >= 3).length; return [m.name, done, n]; });
+  const recs = Object.entries(S.ch);
+  return bar('Your report card') + `<div class="wrap">
+<div class="rk"><div><b class="num">${totalStars()}/95</b><span>skill stars</span></div><div><b class="num">${S.stats.ans}</b><span>answered</span></div><div><b class="num">${acc}%</b><span>first-try accuracy</span></div></div>
+<div class="h2">Last 14 days</div><div class="days" aria-label="Questions answered per day">${days.map(x => `<i class="${x[1] ? '' : 'z'}" style="height:${Math.max(4, 100 * x[1] / mx)}%" title="${x[0]}: ${x[1]}"></i>`).join('')}</div>
+<div class="days" style="height:auto;margin-top:4px">${days.map(x => `<span class="small muted" style="text-align:center;font-size:13px">${x[2]}</span>`).join('')}</div>
+<div class="h2">Vedic tricks</div><div class="skg">${SKILLS.map(s => { const r = S.sk[s.id]; const b = r && r.lv ? r.best[r.lv] : null; return `<button data-a="go" data-v="skill" data-id="${s.id}"><b>${s.id}. ${esc(s.name)}</b>${starStr(starsOf(s.id))}<div class="small muted">${b ? `L${r.lv} best ${fmtS(b)}` : r && r.tries ? `${r.tries} tries` : 'not started'}</div></button>`; }).join('')}</div>
+<div class="h2">Know by heart</div><p class="lead small" style="margin:-4px 0 8px">Sets mastered (3 stars or more)</p><div class="bars">${mods.map(([n, dn, t]) => `<div class="br"><span>${esc(n)}</span><span class="tr"><i style="width:${100 * dn / t}%"></i></span><span class="num muted">${dn}/${t}</span></div>`).join('')}</div>
+<div class="h2">Challenge records</div>${recs.length ? recs.map(([k, r]) => { const [m, src, l] = k.split(':'); const md = MODES.find(x => x.id === m); return `<div class="rv"><span class="q">${md ? md.name : m}<small>${src === 'memory' ? 'By-heart facts' : `Vedic tricks, level ${l}`}</small></span><span class="num" style="font-weight:700">${chBest(k).replace('Best ', '')}</span></div>`; }).join('') : '<p class="muted">Play a speed game to set your first record.</p>'}
+<div class="h2">Recent sessions</div>${S.hist.length ? S.hist.slice(0, 15).map(h => `<div class="rv"><span class="q">${esc(h.title)}<small>${new Date(h.d).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}</small></span><span class="num muted">${esc(h.res)}</span></div>`).join('') : '<p class="muted">Nothing yet. Your sessions will be listed here.</p>'}
+</div>`;
+};
+
+V.settings = () => bar('Settings') + `<div class="wrap">
+<div class="tg"><span>Sound on correct and wrong answers</span><button class="sw" role="switch" data-a="sound" aria-checked="${S.set.sound}" aria-label="Sound"></button></div>
+<div class="h2">Back up your progress</div><p class="lead" style="margin:0 0 8px">Progress lives in this browser only. Copy this code somewhere safe; paste it below on another device to restore.</p>
+<textarea id="bk" class="in num" rows="3" readonly>${esc(btoa(unescape(encodeURIComponent(JSON.stringify(S)))))}</textarea>
+<button class="btn ghost wide" style="margin-top:8px" data-a="copy">Copy backup code</button>
+<label for="rs" class="small muted" style="display:block;margin-top:16px">Restore from a backup code</label><textarea id="rs" class="in" rows="3" placeholder="Paste a backup code"></textarea>
+<button class="btn ghost wide" style="margin-top:8px" data-a="restore">Restore</button>
+<div class="h2">Start over</div><button class="btn ghost wide" data-a="reset" id="resetBtn" style="color:var(--red)">Reset all progress</button>
+<p class="muted small" style="margin-top:22px">Built from the classic Vedic mathematics methods (Nikhilam, Urdhva-Tiryagbhyam, Ekadhikena Purvena and friends). Add it to your home screen from Safari’s Share menu for a full-screen app.</p></div>`;
+
+/* ---------- quiz ---------- */
+V.quiz = () => `<div class="qz">
+<div class="qtop"><button class="ib" data-a="quit" aria-label="End">${IC.x}</button><div class="qmeta"><b id="qprog"></b><span id="qclock"></span></div><span class="ib" aria-hidden="true"></span></div>
+<div class="qbar" id="qbar"><i id="qfill"></i></div>
+<div class="qmain"><div class="qlabel" id="qlabel"></div><div class="qtext" id="qtext"></div><div class="qans ph" id="qans">?</div><div class="qhint" id="qhint"></div></div>
+<div class="pad" id="pad">
+${['1', '2', '3'].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button class="fn" data-k="del" aria-label="Delete">${IC.del}</button>
+${['4', '5', '6'].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k=".">.</button>
+${['7', '8', '9'].map(k => `<button data-k="${k}">${k}</button>`).join('')}<button data-k="/" id="kSl">/</button>
+<button class="fn" data-k="skip" id="kSkip">Skip</button><button class="zero" data-k="0">0</button><button class="fn" data-k="help" id="kHelp">Steps</button>
+</div></div>`;
+
+function startQuiz(cfg, replace = false) {
+  QZ = Object.assign({ log: [], input: '', misses: 0, done: false, t0: performance.now(), qT0: 0, lock: false, cur: null, i: 0 }, cfg);
+  if (cfg.bank) { QZ.bankEnd = performance.now() + cfg.bank * 1000; QZ.bankRef = cfg.bank * 1000; }
+  go('quiz', {}, replace);
+  const sk = $('#kSkip'), hp = $('#kHelp');
+  sk.textContent = 'Skip'; sk.disabled = !QZ.skip;
+  hp.textContent = QZ.help === 'steps' ? 'Steps' : QZ.help === 'reveal' ? 'Reveal' : QZ.help === 'stuck' ? 'Stuck?' : '';
+  hp.disabled = !QZ.help;
+  $('#qbar').style.visibility = QZ.perQ || QZ.bank ? 'visible' : 'hidden';
+  nextQ(); requestAnimationFrame(loop);
+}
+function nextQ() {
+  if (!QZ || QZ.done) return;
+  if (QZ.total && QZ.log.length >= QZ.total) return endQuiz('done');
+  let q, g = 0;
+  do { q = QZ.gen(QZ.log.length); } while (QZ.cur && q.q === QZ.cur.q && g++ < 25);
+  QZ.cur = q; QZ.input = ''; QZ.miss = 0; QZ.usedHelp = false; QZ.qT0 = performance.now(); QZ.lock = false; QZ.sure = false;
+  const pq = QZ.perQ === 'q' ? q.t : QZ.perQ; QZ.qLimit = pq ? pq * 1000 : 0;
+  const t = $('#qtext'); t.textContent = q.q; t.className = 'qtext' + (q.q.length > 11 ? ' xl' : q.q.length > 8 ? ' l' : '');
+  $('#qlabel').textContent = q.kind === 'skill' ? `Skill ${q.skill} · ${SKILL[q.skill].name}` : (BHM[q.mod] ? BHM[q.mod].name + (BHM[q.mod].note ? ' · ' + BHM[q.mod].note : '') : '');
+  $('#qhint').textContent = '';
+  $('#kSl').disabled = !q.a.includes('/');
+  const hp = $('#kHelp'); if (QZ.help === 'stuck') hp.textContent = 'Stuck?';
+  paintAns(); paintMeta();
+}
+function paintAns(cls = '') { const a = $('#qans'); if (!a) return; a.textContent = QZ.input || '?'; a.className = 'qans' + (QZ.input ? '' : ' ph') + (cls ? ' ' + cls : ''); }
+function paintMeta() {
+  const ok = QZ.log.filter(x => x.ok).length;
+  $('#qprog').textContent = QZ.total ? `${Math.min(QZ.log.length + 1, QZ.total)} / ${QZ.total}` : `${ok} correct`;
+}
+function loop() {
+  if (!QZ || QZ.done || QZ.pauseAt) return;
+  const now = performance.now(), fill = $('#qfill'), clk = $('#qclock'), qb = $('#qbar');
+  if (!fill) return;
+  let frac = 1;
+  if (QZ.bankEnd) { const left = QZ.bankEnd - now; QZ.bankRef = Math.max(QZ.bankRef, left); frac = left / QZ.bankRef; clk.textContent = fmtS(Math.max(0, left / 1000)); if (left <= 0) { endQuiz('time'); return; } }
+  else clk.textContent = fmtS((now - QZ.t0) / 1000);
+  if (QZ.qLimit && !QZ.lock) { const left = QZ.qLimit - (now - QZ.qT0); frac = left / QZ.qLimit; if (!QZ.bankEnd) clk.textContent = `${Math.max(0, Math.ceil(left / 1000))} s left`; if (left <= 0) { timeout(); return; } }
+  fill.style.transform = `scaleX(${Math.max(0, Math.min(1, frac))})`;
+  qb.classList.toggle('low', frac < 0.25);
+  requestAnimationFrame(loop);
+}
+function bump(ok) { S.stats.ans++; if (ok) S.stats.ok++; const k = today(); S.stats.days[k] = (S.stats.days[k] || 0) + 1; }
+function record(ok, extra = {}) {
+  const t = (performance.now() - QZ.qT0) / 1000;
+  QZ.log.push(Object.assign({ q: QZ.cur, ok, t, miss: QZ.miss, help: QZ.usedHelp }, extra));
+  bump(ok && !QZ.miss && !QZ.usedHelp);
+  paintMeta();
+}
+function press(k) {
+  if (!QZ || QZ.done || QZ.lock) return;
+  if (k === 'del') { QZ.input = QZ.input.slice(0, -1); paintAns(); return; }
+  if (k === 'skip') { if (!QZ.skip) return; record(false, { skipped: true }); if (QZ.mode === 'practice') $('#qhint').textContent = ''; nextQ(); return; }
+  if (k === 'help') return help();
+  if (k === '/' && !QZ.cur.a.includes('/')) return;
+  if (QZ.input.length >= 14) return;
+  QZ.input += k; paintAns();
+  const a = QZ.cur.a;
+  if (QZ.input === a) {
+    beep(true); paintAns('ok'); QZ.lock = true;
+    record(true);
+    if (QZ.bankEnd && QZ.bonus) QZ.bankEnd += QZ.bonus(QZ.cur) * 1000;
+    setTimeout(nextQ, 230);
+  } else if (QZ.input.length >= a.length) {
+    QZ.miss++; QZ.misses++; beep(false); paintAns('bad'); QZ.lock = true;
+    setTimeout(() => { if (!QZ) return; QZ.input = ''; QZ.lock = false; paintAns(); }, 300);
+  }
+}
+function help() {
+  const hp = $('#kHelp');
+  if (QZ.help === 'steps') { QZ.usedHelp = true; showSteps(QZ.cur); return; }
+  if (QZ.help === 'reveal') {
+    QZ.lock = true; QZ.input = QZ.cur.a; paintAns('rev'); $('#qhint').textContent = QZ.cur.hint || '';
+    record(false, { revealed: true });
+    setTimeout(nextQ, 1400); return;
+  }
+  if (QZ.help === 'stuck') {
+    if (!QZ.sure) { QZ.sure = true; hp.textContent = 'End test?'; setTimeout(() => { if (QZ && QZ.sure) { QZ.sure = false; hp.textContent = 'Stuck?'; } }, 2500); return; }
+    record(false, { gaveUp: true }); endQuiz('gaveup');
+  }
+}
+function timeout() {
+  beep(false); record(false, { timeout: true });
+  if (QZ.mode === 'test' || QZ.mode === 'sudden') return endQuiz('timeout');
+  QZ.lock = true; QZ.input = QZ.cur.a; paintAns('rev'); setTimeout(nextQ, 900);
+}
+document.addEventListener('visibilitychange', () => {
+  if (!QZ || QZ.done) return;
+  if (document.hidden) { if (!QZ.pauseAt) QZ.pauseAt = performance.now(); QZ.hiddenPause = true; }
+  else if (QZ.hiddenPause && $('#sheet').hidden) { QZ.hiddenPause = false; const d = performance.now() - QZ.pauseAt; QZ.qT0 += d; QZ.t0 += d; if (QZ.bankEnd) QZ.bankEnd += d; QZ.pauseAt = 0; requestAnimationFrame(loop); }
+});
+
+/* ---------- quiz configs ---------- */
+function bhSeq(facts) {
+  const n = facts.length, total = n <= 5 ? n * 2 : Math.min(n, 20);
+  let seq;
+  for (let tries = 0; tries < 30; tries++) {
+    seq = shuffle((n <= 5 ? [...facts, ...facts] : shuffle(facts.slice()).slice(0, total)).slice());
+    if (seq.every((f, i) => i === 0 || f[0] !== seq[i - 1][0])) break;
+  }
+  return seq;
+}
+const CFG = {
+  test: (id, l) => ({ mode: 'test', title: `Skill ${id} · Level ${l}`, total: 10, perQ: TIMES[id][l - 1], gen: () => skillQ(id, l), help: 'stuck', id, l }),
+  practice: (id, l) => ({ mode: 'practice', title: `Skill ${id} practice · Level ${l}`, total: 0, gen: () => skillQ(id, l), help: 'steps', skip: true, id, l }),
+  bh: (p) => { const g = groupOf(p), mod = p.id, seq = bhSeq(g.facts); const key = p.id === 'td' ? `td:${p.n}:${p.r}` : `${p.id}:${p.g}`; return { mode: 'bh', title: `${BHM[mod].name}: ${g.label}`, total: seq.length, gen: i => factQ(seq[i], mod), help: 'reveal', key, p }; },
+  chal: (m, src, l) => {
+    const mem = src === 'memory', gen = mem ? () => memoryQ() : () => skillQ(R(1, 19), l);
+    const base = { mode: m, src, l, title: `${MODES.find(x => x.id === m).name} · ${mem ? 'by-heart facts' : `tricks L${l}`}`, gen };
+    if (m === 'sprint') return Object.assign(base, { bank: 60, skip: true });
+    if (m === 'super') return Object.assign(base, { total: 30, bank: (mem ? 5 : SUPER_MIN[l - 1]) * 60, skip: true });
+    if (m === 'sudden') return Object.assign(base, { perQ: mem ? 8 : 'q' });
+    return Object.assign(base, { bank: mem ? 30 : 60, bonus: q => (mem ? 4 : Math.min(30, Math.round(q.t * 0.6))) });
+  },
+  own: () => {
+    const items = [...[...OWN.sk].map(id => ['s', id]), ...[...OWN.bh].map(id => ['b', id])];
+    return { mode: 'own', title: `My own test · ${OWN.n} questions`, total: OWN.n, perQ: OWN.timer ? 'q' : 0, skip: true, gen: () => { const [t, id] = pick(items); if (t === 's') return skillQ(id, OWN.lv); const g = pick(BHM[id].groups); return factQ(pick(g.facts), id); } };
+  }
+};
+
+/* ---------- results ---------- */
+const MSG = ['', 'Level 1 cleared. Level 2 is ready for you.', 'Level 2 cleared. On to Level 3.', 'Level 3 cleared. Two levels to go.', 'Level 4 cleared. Go for the full five stars.', 'All five levels cleared. This trick is yours.'];
+function endQuiz(reason) {
+  if (!QZ || QZ.done) return; QZ.done = true;
+  const Z = QZ, log = Z.log, ok = log.filter(x => x.ok).length, time = (performance.now() - Z.t0) / 1000;
+  const r = { title: Z.title, log, reason, cfg: Z, sub: [], acts: [] };
+  const firstTry = log.filter(x => x.ok && !x.miss && !x.help).length;
+  const hist = res => { S.hist.unshift({ d: Date.now(), title: Z.title, res }); S.hist = S.hist.slice(0, 40); };
+  if (Z.mode === 'test') {
+    const rec = S.sk[Z.id] = S.sk[Z.id] || { lv: 0, best: {}, tries: 0 }; rec.tries++;
+    const pass = reason === 'done' && ok === 10;
+    if (pass) { rec.lv = Math.max(rec.lv, Z.l); if (!rec.best[Z.l] || time < rec.best[Z.l]) { rec.best[Z.l] = +time.toFixed(1); r.newBest = true; } }
+    r.big = pass ? fmtS(time) : `${ok}/10`; r.lbl = pass ? `Level ${Z.l} cleared` : reason === 'gaveup' ? 'Test ended' : 'Time ran out';
+    r.stars = pass ? starsOf(Z.id) : null;
+    r.msg = pass ? MSG[Z.l] + (r.newBest ? ' New best time!' : '') : 'Here is the working for the one that stopped you. Read it, then try again.';
+    r.fail = pass ? null : log[log.length - 1];
+    r.sub = [[`${ok}/10`, 'correct'], [fmtS(time), 'total time'], [Z.l, 'level']];
+    r.acts = pass && Z.l < 5 ? [['Next level', 'test', Z.id, Z.l + 1], ['Try again', 'test', Z.id, Z.l]] : [['Try again', 'test', Z.id, Z.l], ['Practise', 'practice', Z.id, Z.l]];
+    hist(pass ? `Cleared in ${fmtS(time)}` : `${ok}/10`);
+  } else if (Z.mode === 'bh') {
+    const n = log.length, rev = log.filter(x => x.revealed).length, avg = time / Math.max(1, n);
+    let st = avg <= 1.6 ? 5 : avg <= 2.4 ? 4 : avg <= 3.6 ? 3 : avg <= 5.5 ? 2 : 1; st = Math.max(1, st - rev - (Z.misses > 2 ? 1 : 0));
+    const rec = S.bh[Z.key] = S.bh[Z.key] || { best: 0, stars: 0, tries: 0 }; rec.tries++;
+    if (!rec.best || time < rec.best) { rec.best = +time.toFixed(1); r.newBest = rec.tries > 1; }
+    rec.stars = Math.max(rec.stars, st);
+    r.big = fmtS(time); r.lbl = `${n} questions`; r.stars = st;
+    r.msg = st >= 4 ? 'Sharp recall. Try a harder set next.' : st === 3 ? 'Good. A few more runs and it will be automatic.' : 'Study the set once more, then race the clock again.';
+    if (r.newBest) r.msg += ' New best time!';
+    r.sub = [[`${(avg).toFixed(1)} s`, 'per question'], [Z.misses, 'wrong tries'], [rev, 'revealed']];
+    r.acts = [['Try again', 'bhtest'], ['Study set', 'study']];
+    hist(`${fmtS(time)}, ${st}★`);
+  } else if (Z.mode === 'practice') {
+    r.big = `${ok}`; r.lbl = 'answered in practice'; r.msg = log.length ? `First-try accuracy ${Math.round(100 * firstTry / Math.max(1, log.filter(x => !x.skipped).length))}%. Ready for the level test?` : 'No questions answered.';
+    r.sub = [[firstTry, 'first try'], [log.filter(x => x.help).length, 'used steps'], [fmtS(time), 'time']];
+    r.acts = [['Take the level test', 'test', Z.id, Z.l], ['Practise more', 'practice', Z.id, Z.l]];
+    if (log.length >= 3) hist(`${ok} answered`);
+  } else if (Z.mode === 'own') {
+    r.big = `${ok}/${Z.total}`; r.lbl = 'correct'; r.msg = `Finished in ${fmtS(time)}.`;
+    r.sub = [[firstTry, 'first try'], [log.filter(x => x.skipped).length, 'skipped'], [fmtS(time / Math.max(1, log.length)), 'per question']];
+    r.acts = [['Same test again', 'own'], ['Edit test', 'ownedit']];
+    hist(`${ok}/${Z.total} in ${fmtS(time)}`);
+  } else {
+    const k = chKey(Z.mode, Z.src, Z.l), prev = S.ch[k];
+    const cur = { m: Z.mode, ok, t: +time.toFixed(1) };
+    const better = !prev || ok > prev.ok || (Z.mode === 'super' && ok === prev.ok && time < prev.t);
+    if (better && ok > 0) { S.ch[k] = cur; r.newBest = true; }
+    r.big = Z.mode === 'super' ? `${ok}/30` : `${ok}`;
+    r.lbl = Z.mode === 'sprint' ? 'correct in 60 seconds' : Z.mode === 'super' ? `in ${fmtS(time)}` : Z.mode === 'sudden' ? 'in a row before the clock won' : `correct, lasted ${fmtS(time)}`;
+    r.msg = (r.newBest ? 'New personal record!' : prev ? chBest(k) + '.' : '') + (Z.mode === 'sudden' && log.length ? ' The working for the last one is below.' : '');
+    r.fail = Z.mode === 'sudden' ? log[log.length - 1] : null;
+    r.sub = [[firstTry, 'first try'], [log.filter(x => x.skipped).length, 'skipped'], [log.length ? fmtS(log.reduce((a, x) => a + x.t, 0) / log.length) : '–', 'per question']];
+    r.acts = [['Play again', 'chal', Z.mode], ['Other games', 'chalmenu']];
+    hist(`${r.big} ${Z.mode === 'super' ? 'correct' : ''}`.trim());
+  }
+  save(); RES = r; QZ = null;
+  go('result', {}, true);
+}
+V.result = () => {
+  const r = RES; if (!r) return V.home();
+  const steppable = x => x.q.kind === 'skill' || x.q.hint;
+  return `<div class="res" style="position:relative"><button class="ib" data-a="back" aria-label="Close" style="position:absolute;left:max(8px,env(safe-area-inset-left));top:calc(6px + env(safe-area-inset-top))">${IC.x}</button><div class="lbl" style="padding:0 40px">${esc(r.title)}</div><div class="big num">${esc(r.big)}</div><div class="lbl">${esc(r.lbl)}</div>${r.stars != null ? `<div>${starStr(r.stars)}</div>` : ''}<p class="msg">${esc(r.msg)}</p></div>
+<div class="wrap"><div class="rk">${r.sub.map(([b, s]) => `<div><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+<div class="acts">${r.acts.map((a, i) => `<button class="btn${i ? ' ghost' : ''}" data-a="ract" data-i="${i}">${esc(a[0])}</button>`).join('')}<button class="btn ghost" data-a="home">Home</button></div>
+${r.fail && r.fail.q.kind === 'skill' ? `<div class="h2">How to solve ${esc(r.fail.q.q)}</div><div class="card">${solHTML(r.fail.q, solveQ(r.fail.q))}</div>` : ''}
+${r.log.length ? `<div class="h2">Your answers</div>${r.log.map((x, i) => `<div class="rv"><span class="m${x.ok && !x.miss ? '' : ' no'}" aria-label="${x.ok ? 'correct' : 'missed'}">${x.ok ? (x.miss ? '!' : '✓') : '×'}</span><span class="q">${esc(x.q.q)} = ${esc(x.q.a)}<small>${x.skipped ? 'skipped' : x.timeout ? 'time ran out' : x.revealed ? 'revealed' : x.gaveUp ? 'ended here' : x.miss ? `${x.miss} wrong ${x.miss > 1 ? 'tries' : 'try'} first` : x.help ? 'used steps' : 'first try'}</small></span><span class="tm num">${x.t.toFixed(1)} s</span>${steppable(x) ? `<button class="btn ghost" data-a="rsteps" data-i="${i}">${x.q.kind === 'skill' ? 'Steps' : 'Tip'}</button>` : ''}</div>`).join('')}` : ''}
+</div>`;
+};
+
+/* ---------- actions ---------- */
+const A = {
+  back, home: () => { stack.length = 0; go('home'); },
+  go: d => go(d.v, { id: isNaN(+d.id) ? d.id : +d.id, g: d.g !== undefined ? +d.g : undefined, n: d.n, r: d.r }),
+  test: d => startQuiz(CFG.test(+d.id, +d.l)),
+  practice: d => startQuiz(CFG.practice(+d.id, +d.l)),
+  exstep: d => { const sol = solveQ(EX.q); EX.upto = d.d === 'next' ? EX.upto + 1 : d.d === 'all' ? 99 : 1; if (EX.upto > sol.rows.length) EX.upto = 99; rerenderKeep(); },
+  exnew: d => { EX.q = skillQ(EX.id, +d.l); EX.upto = 1; rerenderKeep(); },
+  cover: () => { COV = !COV; rerenderKeep(); },
+  peek: (d, el) => { if (el.classList.contains('cov')) el.classList.remove('cov'); },
+  bhtest: d => { const p = d.id === 'td' ? { id: 'td', n: d.n, r: d.r } : { id: d.id, g: +d.g }; startQuiz(CFG.bh(p)); },
+  tdr: d => { TD.n = +($('#tdN').value) || TD.n; TD.r = d.r; rerenderKeep(); },
+  tdgo: () => { const n = Math.round(+$('#tdN').value); if (!(n >= 2 && n <= 9999)) return toast('Enter a number from 2 to 9999'); TD.n = n; go('study', { id: 'td', n: String(n), r: TD.r }); },
+  chal: d => { CH.src = d.src; go('chal'); },
+  chsrc: d => { CH.src = d.src; rerenderKeep(); },
+  chlv: d => { CH.lv = +d.l; rerenderKeep(); },
+  chgo: d => startQuiz(CFG.chal(d.m, CH.src, CH.lv)),
+  ownsk: d => { const v = +d.v; OWN.sk.has(v) ? OWN.sk.delete(v) : OWN.sk.add(v); rerenderKeep(); },
+  ownbh: d => { OWN.bh.has(d.v) ? OWN.bh.delete(d.v) : OWN.bh.add(d.v); rerenderKeep(); },
+  ownlv: d => { OWN.lv = +d.v; rerenderKeep(); },
+  ownn: d => { OWN.n = +d.v; rerenderKeep(); },
+  owntimer: () => { OWN.timer = !OWN.timer; rerenderKeep(); },
+  owngo: () => startQuiz(CFG.own()),
+  quit: () => { if (!QZ) return back(); if (QZ.log.length && QZ.mode !== 'test' && QZ.mode !== 'bh') endQuiz('quit'); else back(); },
+  ract: d => {
+    const a = RES.acts[+d.i], c = RES.cfg;
+    if (a[1] === 'test') startQuiz(CFG.test(a[2], a[3]), true);
+    else if (a[1] === 'practice') startQuiz(CFG.practice(a[2], a[3]), true);
+    else if (a[1] === 'bhtest') startQuiz(CFG.bh(c.p), true);
+    else if (a[1] === 'study') backTo('study', c.p);
+    else if (a[1] === 'own') startQuiz(CFG.own(), true);
+    else if (a[1] === 'ownedit') backTo('own', {});
+    else if (a[1] === 'chal') startQuiz(CFG.chal(c.mode, c.src, c.l), true);
+    else if (a[1] === 'chalmenu') { CH.src = c.src; backTo('chal', {}); }
+  },
+  rsteps: d => showSteps(RES.log[+d.i].q),
+  shclose: closeSheet,
+  sound: () => { S.set.sound = !S.set.sound; save(); rerenderKeep(); },
+  copy: () => { const t = $('#bk').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Backup code copied'), () => { $('#bk').select(); toast('Select the code and copy it'); }); },
+  restore: () => { try { const o = JSON.parse(decodeURIComponent(escape(atob($('#rs').value.trim())))); if (!o || o.v !== 1) throw 0; S = Object.assign(blank(), o); save(); toast('Progress restored'); rerenderKeep(); } catch (e) { toast('That code could not be read'); } },
+  reset: (d, el) => { if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Tap again to erase everything'; return; } S = blank(); save(); toast('Progress reset'); A.home(); }
+};
+function backTo(v, p) { const prev = stack[stack.length - 2]; if (prev && prev.v === v) { stack.pop(); render(); } else go(v, p, true); }
+function rerenderKeep() { const y = $('#view').scrollTop; render(); $('#view').scrollTop = y; }
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'sheet') return closeSheet();
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const f = A[b.dataset.a]; if (f) f(b.dataset, b, e);
+});
+const pad = e => e.target.closest && e.target.closest('#pad button');
+document.addEventListener('pointerdown', e => {
+  const b = pad(e); if (!b || b.disabled) return;
+  e.preventDefault(); b.classList.add('dn'); setTimeout(() => b.classList.remove('dn'), 120);
+  press(b.dataset.k);
+});
+document.addEventListener('click', e => { const b = pad(e); if (b && e.detail === 0 && !b.disabled) press(b.dataset.k); });
+document.addEventListener('keydown', e => {
+  if (!$('#sheet').hidden && e.key === 'Escape') return closeSheet();
+  if (QZ && !QZ.done && $('#sheet').hidden) {
+    if (/^[0-9./]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { press('del'); e.preventDefault(); }
+    else if (e.key === 'Escape') A.quit();
+    else if (e.key === 'Enter' && QZ.skip) press('skip');
+  } else if (e.key === 'Escape' && stack.length > 1) back();
+});
+
+stack.push({ v: 'home', p: {} });
+render();
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+}
+</script>
+</body>
+</html>

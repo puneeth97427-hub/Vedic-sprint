@@ -1,0 +1,17 @@
+{
+  "name": "Vedic Sprint",
+  "short_name": "Vedic Sprint",
+  "description": "Learn and drill Vedic maths tricks, tables, squares, cubes, roots and percentages.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6a21e",
+  "theme_color": "#f6a21e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
