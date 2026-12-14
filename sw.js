@@ -1,5 +1,5 @@
 // Vedic Sprint offline cache. Bump VERSION when files change.
-const VERSION = 'vs-2';
+const VERSION = 'vs-3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './baloo2.woff2', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

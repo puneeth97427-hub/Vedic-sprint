@@ -686,7 +686,7 @@ def({
     'If the front part ≥ n × (n+1), take the larger choice; otherwise the smaller.'
   ],
   sample: [148],
-  gen(l) { const [lo, hi] = rootRange(l); return this.make(R(lo, hi)); },
+  gen(l) { const [lo, hi] = rootRange(l); let r; do r = R(lo, hi); while (r % 10 === 0); return this.make(r); },
   make(r) { return { q: `√${r * r}`, a: String(r), p: { r } }; },
   solve({ r }) {
     const S = r * r, L = Math.floor(S / 100), last = S % 100, u = S % 10;
@@ -713,7 +713,7 @@ def({
     'The last digit of the cube fixes the last digit of the root: 1→1, 2→8, 3→7, 4→4, 5→5, 6→6, 7→3, 8→2, 9→9, 0→0.'
   ],
   sample: [134],
-  gen(l) { const [lo, hi] = rootRange(l); return this.make(R(lo, hi)); },
+  gen(l) { const [lo, hi] = rootRange(l); let r; do r = R(lo, hi); while (r % 10 === 0); return this.make(r); },
   make(r) { return { q: `∛${r ** 3}`, a: String(r), p: { r } }; },
   solve({ r }) {
     const C = r ** 3, L = Math.floor(C / 1000), last = C % 1000, u = C % 10;
@@ -741,21 +741,25 @@ const MULTS = [[[2, 3], [2, 5], [3, 5], [4, 5]], [[3, 4], [5, 6], [3, 8], [5, 8]
 const fracGroups = () => [...range(0, 5).map(i => range(5 * i + 1, 5 * i + 5).map(x => [1, x])), ...MULTS];
 const fl = ([n, d]) => `${n}/${d}`;
 const glabel = fr => fr.map(fl).join(', ');
+const easyFr = (n, d) => n === 1 && (d === 1 || d === 10 || d === 20);
 
+/* fact = [question, answer, hint?, easy?]: easy facts (x1, x10, 30², 2¹, √4 ...) are shown when studying but skipped in tests */
+const round = n => n === 1 || n % 10 === 0;
+const tfact = (t, i) => [`${t} ${X} ${i}`, String(t * i), undefined, round(i) || round(t)];
 const BH = [
-  { id: 'tb', name: 'Tables (basic)', icon: `7${X}8`, groups: range(2, 20).flatMap(t => [[1, 5], [6, 10]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }))) },
-  { id: 'ta', name: 'Tables (advanced)', icon: `17${X}14`, groups: range(2, 20).flatMap(t => [[11, 15], [16, 20]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }))) },
+  { id: 'tb', name: 'Tables (basic)', icon: `7${X}8`, groups: range(2, 20).flatMap(t => [[1, 5], [6, 10]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => tfact(t, i)) }))) },
+  { id: 'ta', name: 'Tables (advanced)', icon: `17${X}14`, groups: range(2, 20).flatMap(t => [[11, 15], [16, 20]].map(([a, b]) => ({ label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => tfact(t, i)) }))) },
   { id: 'td', name: 'Tables on demand', icon: `n${X}k`, custom: true, groups: [] },
-  { id: 'sq', name: 'Squares', icon: '23²', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}²–${5 * i + 5}²`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}²`, String(x * x)]) })) },
-  { id: 'cu', name: 'Cubes', icon: '12³', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}³–${5 * i + 5}³`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}³`, String(x ** 3)]) })) },
-  { id: 'sr', name: 'Square roots', icon: '√7', note: '3 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `√${a}–√${b}`, facts: range(a, b).map(x => [`√${x}`, Number.isInteger(Math.sqrt(x)) ? String(Math.sqrt(x)) : Math.sqrt(x).toFixed(3)]) })) },
-  { id: 'cr', name: 'Cube roots', icon: '∛4', note: '2 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `∛${a}–∛${b}`, facts: range(a, b).map(x => [`∛${x}`, Number.isInteger(Math.round(Math.cbrt(x) * 1e9) / 1e9) ? String(Math.round(Math.cbrt(x))) : Math.cbrt(x).toFixed(2)]) })) },
-  { id: 'ix', name: 'Indices', icon: '2¹⁰', groups: [[2, 1, 5], [2, 6, 10], [3, 1, 5], [3, 6, 10], [5, 1, 5], [7, 1, 5], [11, 1, 5]].map(([b, x, y]) => ({ label: `${b}${sup(x)}–${b}${sup(y)}`, facts: range(x, y).map(e => [`${b}${sup(e)}`, String(b ** e)]) })) },
-  { id: 'rp', name: 'Reciprocal ⇒ %', icon: '1/8', note: 'answer in %, up to 2 decimals', groups: fracGroups().map(fr => ({ label: glabel(fr), facts: fr.map(([n, d]) => [`${n}/${d}`, pct(n, d), `${n}/${d} = ${pct(n, d)}%`]) })) },
-  { id: 'pc', name: 'Percentage ⇒ fraction', icon: '12.5%', note: 'answer as a fraction, e.g. 1/8', slash: true, groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d)).join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%`, `${n}/${d}`, `${pct(n, d)}% = ${n}/${d}`]) })) },
+  { id: 'sq', name: 'Squares', icon: '23²', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}²–${5 * i + 5}²`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}²`, String(x * x), undefined, round(x)]) })) },
+  { id: 'cu', name: 'Cubes', icon: '12³', groups: range(0, 9).map(i => ({ label: `${5 * i + 1}³–${5 * i + 5}³`, facts: range(5 * i + 1, 5 * i + 5).map(x => [`${x}³`, String(x ** 3), undefined, round(x)]) })) },
+  { id: 'sr', name: 'Square roots', icon: '√7', note: '3 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `√${a}–√${b}`, facts: range(a, b).map(x => [`√${x}`, Number.isInteger(Math.sqrt(x)) ? String(Math.sqrt(x)) : Math.sqrt(x).toFixed(3), undefined, Number.isInteger(Math.sqrt(x))]) })) },
+  { id: 'cr', name: 'Cube roots', icon: '∛4', note: '2 decimal places', groups: [[1, 5], [6, 10]].map(([a, b]) => ({ label: `∛${a}–∛${b}`, facts: range(a, b).map(x => { const whole = Math.round(Math.cbrt(x)) ** 3 === x; return [`∛${x}`, whole ? String(Math.round(Math.cbrt(x))) : Math.cbrt(x).toFixed(2), undefined, whole]; }) })) },
+  { id: 'ix', name: 'Indices', icon: '2¹⁰', groups: [[2, 1, 5], [2, 6, 10], [3, 1, 5], [3, 6, 10], [5, 1, 5], [7, 1, 5], [11, 1, 5]].map(([b, x, y]) => ({ label: `${b}${sup(x)}–${b}${sup(y)}`, facts: range(x, y).map(e => [`${b}${sup(e)}`, String(b ** e), undefined, e === 1]) })) },
+  { id: 'rp', name: 'Reciprocal ⇒ %', icon: '1/8', note: 'answer in %, up to 2 decimals', groups: fracGroups().map(fr => ({ label: glabel(fr), facts: fr.map(([n, d]) => [`${n}/${d}`, pct(n, d), `${n}/${d} = ${pct(n, d)}%`, easyFr(n, d)]) })) },
+  { id: 'pc', name: 'Percentage ⇒ fraction', icon: '12.5%', note: 'answer as a fraction, e.g. 1/8', slash: true, groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d)).join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%`, `${n}/${d}`, `${pct(n, d)}% = ${n}/${d}`, easyFr(n, d)]) })) },
   {
     id: 'pi', name: 'Percentage increase', icon: '25%↑', note: 'a × b stays constant: a rises by the %, by what % does b fall?',
-    groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d) + '↑').join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%↑ → ?%↓`, pct(n, n + d), `${n}/${d} ↑ → ${n}/${n + d} ↓ = ${pct(n, n + d)}%`]) }))
+    groups: fracGroups().map(fr => ({ label: fr.map(([n, d]) => pct(n, d) + '↑').join(', '), facts: fr.map(([n, d]) => [`${pct(n, d)}%↑ → ?%↓`, pct(n, n + d), `${n}/${d} ↑ → ${n}/${n + d} ↓ = ${pct(n, n + d)}%`, n === 1 && d === 1]) }))
   },
   {
     id: 'pd', name: 'Percentage decrease', icon: '20%↓', note: 'a × b stays constant: a falls by the %, by what % does b rise?',
@@ -763,14 +767,17 @@ const BH = [
   }
 ];
 const BHM = Object.fromEntries(BH.map(m => [m.id, m]));
-function tablesOnDemand(t, a, b) { return { label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => [`${t} ${X} ${i}`, String(t * i)]) }; }
+function tablesOnDemand(t, a, b) { return { label: `${t} ${X} ${a}–${b}`, facts: range(a, b).map(i => tfact(t, i)) }; }
+/* facts used in tests: skip easy ones unless that leaves fewer than 3 */
+function testFacts(facts) { const f = facts.filter(x => !x[3]); return f.length >= 3 ? f : facts; }
+function hardFact(m) { let f, g = 0; do f = pick(pick(m.groups).facts); while (f[3] && g++ < 40); return f; }
 function factQ(f, mod) { return { kind: 'fact', q: f[0], a: f[1], hint: f[2] || `${f[0]} = ${f[1]}`, mod, t: 10 }; }
 function memoryQ() {
-  const m = pick(BH.filter(x => !x.custom)), g = pick(m.groups), f = pick(g.facts);
-  return factQ(f, m.id);
+  const m = pick(BH.filter(x => !x.custom));
+  return factQ(hardFact(m), m.id);
 }
 
-if (typeof module !== 'undefined') module.exports = { SKILLS, SKILL, TIMES, skillQ, sampleQ, solveQ, BH, BHM, tablesOnDemand, factQ, memoryQ, resolve };
+if (typeof module !== 'undefined') module.exports = { SKILLS, SKILL, TIMES, skillQ, sampleQ, solveQ, BH, BHM, tablesOnDemand, factQ, memoryQ, resolve, testFacts, hardFact };
 
 </script>
 <script>
@@ -951,7 +958,7 @@ V.study = p => {
   const g = groupOf(p), m = BHM[p.id], key = p.id === 'td' ? `td:${p.n}:${p.r}` : `${p.id}:${p.g}`, r = S.bh[key];
   return bar(g.label) + `<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 10px"><span class="muted">${esc(m.name)}${m.note ? ` · ${esc(m.note)}` : ''}</span><button class="chip" data-a="cover" aria-pressed="${COV}">${COV ? 'Show answers' : 'Hide answers'}</button></div>
 <div class="facts">${g.facts.map(f => `<button class="fact${COV ? ' cov' : ''}" data-a="peek">${f[0].includes('?') ? `${esc(f[0].split('?')[0])}<span>${esc(f[1])}</span>${esc(f[0].split('?')[1])}` : `${esc(f[0])} = <span>${esc(f[1])}</span>`}${f[2] && m.id !== 'rp' && m.id !== 'pc' ? `<small class="muted" style="display:block;font-size:13px;font-weight:500">${esc(f[2])}</small>` : ''}</button>`).join('')}</div>
-<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><div><b>Test this set</b><div class="small muted">${g.facts.length <= 5 ? g.facts.length * 2 : Math.min(g.facts.length, 20)} questions${r ? ` · best ${fmtS(r.best)}` : ''}</div></div><button class="btn" data-a="bhtest" data-id="${p.id}" data-g="${p.g ?? ''}" data-n="${p.n ?? ''}" data-r="${p.r ?? ''}">Test me</button></div></div>`;
+<div class="card" style="margin-top:16px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><div><b>Test this set</b><div class="small muted">${testFacts(g.facts).length <= 5 ? testFacts(g.facts).length * 2 : Math.min(testFacts(g.facts).length, 20)} questions${r ? ` · best ${fmtS(r.best)}` : ''}</div></div><button class="btn" data-a="bhtest" data-id="${p.id}" data-g="${p.g ?? ''}" data-n="${p.n ?? ''}" data-r="${p.r ?? ''}">Test me</button></div></div>`;
 };
 
 V.td = () => bar('Tables on demand') + `<div class="wrap"><p class="lead" style="margin-top:14px">Pick any number and range to study and test.</p>
@@ -1122,8 +1129,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- quiz configs ---------- */
-function bhSeq(facts) {
-  const n = facts.length, total = n <= 5 ? n * 2 : Math.min(n, 20);
+function bhSeq(all) {
+  const facts = testFacts(all), n = facts.length, total = n <= 5 ? n * 2 : Math.min(n, 20);
   let seq;
   for (let tries = 0; tries < 30; tries++) {
     seq = shuffle((n <= 5 ? [...facts, ...facts] : shuffle(facts.slice()).slice(0, total)).slice());
@@ -1145,7 +1152,7 @@ const CFG = {
   },
   own: () => {
     const items = [...[...OWN.sk].map(id => ['s', id]), ...[...OWN.bh].map(id => ['b', id])];
-    return { mode: 'own', title: `My own test · ${OWN.n} questions`, total: OWN.n, perQ: OWN.timer ? 'q' : 0, skip: true, gen: () => { const [t, id] = pick(items); if (t === 's') return skillQ(id, OWN.lv); const g = pick(BHM[id].groups); return factQ(pick(g.facts), id); } };
+    return { mode: 'own', title: `My own test · ${OWN.n} questions`, total: OWN.n, perQ: OWN.timer ? 'q' : 0, skip: true, gen: () => { const [t, id] = pick(items); if (t === 's') return skillQ(id, OWN.lv); return factQ(hardFact(BHM[id]), id); } };
   }
 };
 
