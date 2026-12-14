@@ -809,6 +809,7 @@ const starsOf = id => (S.sk[id] && S.sk[id].lv) || 0;
 const totalStars = () => SKILLS.reduce((a, s) => a + starsOf(s.id), 0);
 const starStr = (n, max = 5) => `<span class="stars" aria-label="${n} of ${max} stars">${'★'.repeat(n)}<i>${'★'.repeat(max - n)}</i></span>`;
 const fmtS = s => (s >= 60 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : `${s.toFixed(1)} s`);
+const APP_VER = '4 (14 Dec 2026)';
 const INSTALL_TIP = /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
 const SK_GROUPS = ['Near a base', 'Any numbers', 'Special products', 'Squares', 'Cubes', 'Roots'];
 
@@ -1022,7 +1023,7 @@ V.settings = () => bar('Settings') + `<div class="wrap">
 <label for="rs" class="small muted" style="display:block;margin-top:16px">Restore from a backup code</label><textarea id="rs" class="in" rows="3" placeholder="Paste a backup code"></textarea>
 <button class="btn ghost wide" style="margin-top:8px" data-a="restore">Restore</button>
 <div class="h2">Start over</div><button class="btn ghost wide" data-a="reset" id="resetBtn" style="color:var(--red)">Reset all progress</button>
-<p class="muted small" style="margin-top:22px">Built from the classic Vedic mathematics methods (Nikhilam, Urdhva-Tiryagbhyam, Ekadhikena Purvena and friends). Add it to your home screen from Safari’s Share menu for a full-screen app.</p></div>`;
+<p class="muted small" style="margin-top:22px"><b>Version ${APP_VER}</b><br>Built from the classic Vedic mathematics methods (Nikhilam, Urdhva-Tiryagbhyam, Ekadhikena Purvena and friends). Add it to your home screen from Safari’s Share menu for a full-screen app.</p></div>`;
 
 /* ---------- quiz ---------- */
 V.quiz = () => `<div class="qz">
@@ -1210,7 +1211,7 @@ function endQuiz(reason) {
     r.acts = [['Play again', 'chal', Z.mode], ['Other games', 'chalmenu']];
     hist(`${r.big} ${Z.mode === 'super' ? 'correct' : ''}`.trim());
   }
-  save(); RES = r; QZ = null;
+  save(); RES = r; const upd = Z.reloadAfter; QZ = null; if (upd) { setTimeout(() => location.reload(), 50); }
   go('result', {}, true);
 }
 V.result = () => {
@@ -1293,7 +1294,18 @@ document.addEventListener('keydown', e => {
 
 stack.push({ v: 'home', p: {} });
 render();
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  const had = !!navigator.serviceWorker.controller; let reloading = false;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had || reloading) return;
+    if (QZ && !QZ.done) { toast('Update downloaded. It will apply after this quiz.'); QZ.reloadAfter = true; return; }
+    reloading = true; location.reload();
+  });
+}
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 }
 </script>
